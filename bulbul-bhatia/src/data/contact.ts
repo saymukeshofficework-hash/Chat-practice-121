@@ -1,3 +1,9 @@
+export const brand = {
+  name: 'AstroMaya',
+  by: 'by Bulbul Bhatia',
+  siteUrl: 'https://astromaya.online',
+}
+
 // Centralized, editable contact configuration — every page reads from
 // this single source, so updating a number/address here updates it
 // everywhere (footer, Contact page, booking WhatsApp link, etc.).
@@ -9,7 +15,7 @@ export const contactConfig = {
   instagram: 'https://www.instagram.com/bulbulbhatia11/',
   youtube: 'https://youtube.com/@bulbulbhatia',
   facebook: 'https://facebook.com/bulbulbhatia',
-  whatsappMessage: 'Hi Bulbul Bhatia, I would like to book a consultation.',
+  whatsappMessage: 'Hi AstroMaya, I would like to book a Tarot reading / Kundli consultation with Bulbul Bhatia.',
 }
 
 export function whatsappLink(message?: string) {

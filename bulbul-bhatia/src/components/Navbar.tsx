@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { NavLink, Link } from 'react-router-dom'
 import { useLanguage } from '../i18n/LanguageContext'
 import LanguageToggle from './LanguageToggle'
+import { brand, whatsappLink } from '../data/contact'
 
 interface NavChild {
   label: string
@@ -64,7 +65,10 @@ export default function Navbar() {
           >
             ✦
           </span>
-          Bulbul Bhatia
+          <span className="flex flex-col leading-none">
+            <span>{brand.name}</span>
+            <span className="mt-1 font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-rose-600">{brand.by}</span>
+          </span>
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
@@ -108,9 +112,9 @@ export default function Navbar() {
 
         <div className="hidden items-center gap-3 lg:flex">
           <LanguageToggle />
-          <Link to="/courses" className="btn-secondary !px-4 !py-2 text-xs">
-            {t('nav.joinCourse')}
-          </Link>
+          <a href={whatsappLink()} target="_blank" rel="noreferrer" className="btn-secondary !px-4 !py-2 text-xs">
+            WhatsApp
+          </a>
           <Link to="/book" className="btn-primary !px-4 !py-2 text-xs">
             {t('nav.bookConsultation')}
           </Link>
@@ -171,9 +175,9 @@ export default function Navbar() {
               <LanguageToggle />
             </div>
             <div className="mt-3 flex flex-col gap-2">
-              <Link to="/courses" className="btn-secondary" onClick={() => setMobileOpen(false)}>
-                {t('nav.joinCourse')}
-              </Link>
+              <a href={whatsappLink()} target="_blank" rel="noreferrer" className="btn-secondary" onClick={() => setMobileOpen(false)}>
+                WhatsApp
+              </a>
               <Link to="/book" className="btn-primary" onClick={() => setMobileOpen(false)}>
                 {t('nav.bookConsultation')}
               </Link>

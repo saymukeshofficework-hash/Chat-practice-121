@@ -26,7 +26,7 @@
     document.documentElement.lang = locale
     document.body.setAttribute('lang', locale)
     if (window.TOOL_TITLE) {
-      document.title = (locale === 'hi' ? window.TOOL_TITLE.hi : window.TOOL_TITLE.en) + ' | Bulbul Bhatia'
+      document.title = (locale === 'hi' ? window.TOOL_TITLE.hi : window.TOOL_TITLE.en) + ' | AstroMaya'
     }
 
     document.querySelectorAll('[data-en]').forEach(function (el) {

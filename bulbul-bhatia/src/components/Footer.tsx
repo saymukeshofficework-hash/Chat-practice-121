@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../i18n/LanguageContext'
-import { contactConfig } from '../data/contact'
+import { brand, contactConfig } from '../data/contact'
 
 export default function Footer() {
   const { t } = useLanguage()
@@ -17,7 +17,10 @@ export default function Footer() {
             >
               ✦
             </span>
-            Bulbul Bhatia
+            <span className="flex flex-col leading-none">
+              <span>{brand.name}</span>
+              <span className="mt-1 font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-champagne-300">{brand.by}</span>
+            </span>
           </Link>
           <p className="text-sm text-white/60">{t('footer.tagline')}</p>
         </div>
@@ -86,7 +89,7 @@ export default function Footer() {
       <div className="border-t border-white/10 py-6">
         <div className="container-page flex flex-col items-center gap-3 text-xs text-white/50 sm:flex-row sm:justify-between">
           <p>
-            © {year} Bulbul Bhatia. {t('footer.rights')}
+            © {year} {brand.name}. {t('footer.rights')}
           </p>
           <div className="flex gap-4">
             <Link to="/privacy-policy" className="hover:text-white">{t('footer.privacy')}</Link>

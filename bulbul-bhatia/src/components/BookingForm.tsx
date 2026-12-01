@@ -57,9 +57,7 @@ export default function BookingForm({ defaultService, defaultType }: Props) {
     if (!form.name.trim()) next.name = t('booking.required')
     if (!form.phone.trim()) next.phone = t('booking.required')
     else if (!PHONE_RE.test(form.phone.trim())) next.phone = t('booking.invalidPhone')
-    if (!form.email.trim()) next.email = t('booking.required')
-    else if (!EMAIL_RE.test(form.email.trim())) next.email = t('booking.invalidEmail')
-    if (!form.date) next.date = t('booking.required')
+    if (form.email.trim() && !EMAIL_RE.test(form.email.trim())) next.email = t('booking.invalidEmail')
     setErrors(next)
     return Object.keys(next).length === 0
   }
@@ -70,9 +68,20 @@ export default function BookingForm({ defaultService, defaultType }: Props) {
       setStatus('idle')
       return
     }
-    // No booking backend is connected yet; this captures the request
-    // locally and confirms to the visitor. Wire this to a real endpoint
-    // (email, CRM, scheduling API) when one is available.
+    // No backend: every lead is sent to WhatsApp with the visitor's details
+    // pre-filled, so no enquiry is lost.
+    const lines = [
+      'Hi AstroMaya, I would like to book a consultation.',
+      `Name: ${form.name.trim()}`,
+      `Phone: ${form.phone.trim()}`,
+      form.email.trim() && `Email: ${form.email.trim()}`,
+      `Type: ${form.consultationType}`,
+      form.service && `Service: ${form.service}`,
+      form.date && `Preferred date: ${form.date}`,
+      form.time && `Preferred time: ${form.time}`,
+      form.message.trim() && `Message: ${form.message.trim()}`,
+    ].filter(Boolean)
+    window.open(whatsappLink(lines.join('\n')), '_blank', 'noopener')
     setStatus('success')
   }
 
@@ -113,7 +122,7 @@ export default function BookingForm({ defaultService, defaultType }: Props) {
 
         <div className="flex flex-col gap-1.5 sm:col-span-2">
           <label htmlFor="email" className="text-sm font-semibold text-navy-900">
-            {t('booking.email')} <span aria-hidden="true">*</span>
+            {t('booking.email')}
           </label>
           <input
             id="email"
@@ -160,7 +169,7 @@ export default function BookingForm({ defaultService, defaultType }: Props) {
 
         <div className="flex flex-col gap-1.5">
           <label htmlFor="date" className="text-sm font-semibold text-navy-900">
-            {t('booking.preferredDate')} <span aria-hidden="true">*</span>
+            {t('booking.preferredDate')}
           </label>
           <input
             id="date"
