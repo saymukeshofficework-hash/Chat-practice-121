@@ -39,6 +39,19 @@ jobs:
           rm -rf src/app/api
           npx next build
           touch out/.nojekyll
+      - name: Build AstroMaya site (bulbul-bhatia) into /bulbul-bhatia/
+        working-directory: bulbul-bhatia
+        run: |
+          npm ci
+          npx tsc -b
+          npx vite build --base /bulbul-bhatia/
+          mkdir -p ../out/bulbul-bhatia
+          cp -r dist/. ../out/bulbul-bhatia/
+          # Direct links to app pages: give each route its own index.html.
+          for r in about astrology-services tarot-services astrology tarot courses tarot-courses astrology-courses tools horoscope book testimonials faq contact terms disclaimer; do
+            mkdir -p ../out/bulbul-bhatia/$r
+            cp dist/index.html ../out/bulbul-bhatia/$r/index.html
+          done
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
