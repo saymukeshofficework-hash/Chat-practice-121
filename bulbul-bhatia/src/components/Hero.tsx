@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../i18n/LanguageContext'
 import { asset } from '../lib/publicBase'
-import { whatsappLink } from '../data/contact'
+import { hasWhatsApp, whatsappLink } from '../data/contact'
 
 export default function Hero() {
   const { t } = useLanguage()
@@ -30,9 +30,11 @@ export default function Hero() {
             <Link to="/book" className="btn-primary">
               {t('hero.ctaPrimary')}
             </Link>
-            <a href={whatsappLink()} target="_blank" rel="noreferrer" className="btn-ghost-light">
-              {t('hero.ctaSecondary')}
-            </a>
+            {hasWhatsApp && (
+              <a href={whatsappLink()} target="_blank" rel="noreferrer" className="btn-ghost-light">
+                {t('hero.ctaSecondary')}
+              </a>
+            )}
           </div>
         </div>
 

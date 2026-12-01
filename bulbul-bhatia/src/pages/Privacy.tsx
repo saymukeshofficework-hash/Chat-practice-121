@@ -13,7 +13,7 @@ export default function Privacy() {
           { title: 'डेटा साझाकरण', body: 'हम आपकी व्यक्तिगत जानकारी किसी तीसरे पक्ष को नहीं बेचते हैं। जानकारी केवल सेवा प्रदान करने के लिए आवश्यक सीमा तक साझा की जा सकती है।' },
           { title: 'कुकीज़ एवं भाषा प्राथमिकता', body: 'यह साइट आपकी भाषा प्राथमिकता (EN/हिंदी) को याद रखने के लिए आपके ब्राउज़र में स्थानीय भंडारण का उपयोग करती है। इसका उपयोग ट्रैकिंग के लिए नहीं किया जाता।' },
           { title: 'आपके अधिकार', body: 'आप अपनी व्यक्तिगत जानकारी तक पहुंच, सुधार या हटाने का अनुरोध कर सकते हैं। हमसे संपर्क करने के लिए नीचे दिए गए विवरण का उपयोग करें।' },
-          { title: 'संपर्क करें', body: `गोपनीयता संबंधी प्रश्नों के लिए, कृपया ${contactConfig.email} पर संपर्क करें।` },
+          { title: 'संपर्क करें', body: contactConfig.email ? `गोपनीयता संबंधी प्रश्नों के लिए, कृपया ${contactConfig.email} पर संपर्क करें।` : 'कृपया संपर्क पेज के माध्यम से हमसे संपर्क करें।' },
         ]
       : [
           { title: 'What Information We Collect', body: 'When you book a consultation, enroll in a course, use a free tool, or contact us, we may collect information you provide, such as your name, contact details and birth details.' },
@@ -21,7 +21,7 @@ export default function Privacy() {
           { title: 'Data Sharing', body: 'We do not sell your personal information to third parties. Information is shared only to the extent necessary to deliver the requested service.' },
           { title: 'Cookies & Language Preference', body: 'This site uses local storage in your browser to remember your language preference (EN/Hindi). This is not used for tracking.' },
           { title: 'Your Rights', body: 'You may request access to, correction of, or deletion of your personal information. Use the contact details below to reach us.' },
-          { title: 'Contact Us', body: `For privacy-related questions, please contact ${contactConfig.email}.` },
+          { title: 'Contact Us', body: contactConfig.email ? `For privacy-related questions, please contact ${contactConfig.email}.` : 'Please reach us through the Contact page.' },
         ]
 
   return (

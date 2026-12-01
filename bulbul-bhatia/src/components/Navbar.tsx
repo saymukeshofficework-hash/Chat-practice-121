@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { NavLink, Link } from 'react-router-dom'
 import { useLanguage } from '../i18n/LanguageContext'
 import LanguageToggle from './LanguageToggle'
-import { brand, whatsappLink } from '../data/contact'
+import { brand, hasWhatsApp, whatsappLink } from '../data/contact'
 
 interface NavChild {
   label: string
@@ -112,9 +112,11 @@ export default function Navbar() {
 
         <div className="hidden items-center gap-3 lg:flex">
           <LanguageToggle />
-          <a href={whatsappLink()} target="_blank" rel="noreferrer" className="btn-secondary !px-4 !py-2 text-xs">
-            WhatsApp
-          </a>
+          {hasWhatsApp && (
+            <a href={whatsappLink()} target="_blank" rel="noreferrer" className="btn-secondary !px-4 !py-2 text-xs">
+              WhatsApp
+            </a>
+          )}
           <Link to="/book" className="btn-primary !px-4 !py-2 text-xs">
             {t('nav.bookConsultation')}
           </Link>
@@ -175,9 +177,11 @@ export default function Navbar() {
               <LanguageToggle />
             </div>
             <div className="mt-3 flex flex-col gap-2">
-              <a href={whatsappLink()} target="_blank" rel="noreferrer" className="btn-secondary" onClick={() => setMobileOpen(false)}>
-                WhatsApp
-              </a>
+              {hasWhatsApp && (
+                <a href={whatsappLink()} target="_blank" rel="noreferrer" className="btn-secondary" onClick={() => setMobileOpen(false)}>
+                  WhatsApp
+                </a>
+              )}
               <Link to="/book" className="btn-primary" onClick={() => setMobileOpen(false)}>
                 {t('nav.bookConsultation')}
               </Link>

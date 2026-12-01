@@ -1,7 +1,8 @@
-import { whatsappLink } from '../data/contact'
+import { hasWhatsApp, whatsappLink } from '../data/contact'
 
 // Always-visible WhatsApp button: the quickest way for a visitor to become a lead.
 export default function FloatingWhatsApp() {
+  if (!hasWhatsApp) return null
   return (
     <a
       href={whatsappLink()}

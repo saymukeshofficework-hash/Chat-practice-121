@@ -5,6 +5,13 @@ import { brand, contactConfig } from '../data/contact'
 export default function Footer() {
   const { t } = useLanguage()
   const year = new Date().getFullYear()
+  const contactLinks = [
+    contactConfig.phone && { label: contactConfig.phone, href: `tel:${contactConfig.phone}` },
+    contactConfig.email && { label: contactConfig.email, href: `mailto:${contactConfig.email}` },
+    contactConfig.instagram && { label: 'Instagram', href: contactConfig.instagram },
+    contactConfig.youtube && { label: 'YouTube', href: contactConfig.youtube },
+    contactConfig.facebook && { label: 'Facebook', href: contactConfig.facebook },
+  ].filter((c): c is { label: string; href: string } => Boolean(c))
 
   return (
     <footer className="bg-navy-950 text-white/80">
@@ -65,23 +72,16 @@ export default function Footer() {
         <div>
           <h3 className="mb-3 text-sm font-semibold uppercase tracking-wide text-white">{t('footer.contact')}</h3>
           <ul className="flex flex-col gap-2 text-sm">
-            <li><a href={`tel:${contactConfig.phone}`} className="hover:text-white">{contactConfig.phone}</a></li>
-            <li><a href={`mailto:${contactConfig.email}`} className="break-all hover:text-white">{contactConfig.email}</a></li>
-            <li>
-              <a href={contactConfig.instagram} target="_blank" rel="noreferrer" className="hover:text-white">
-                Instagram
-              </a>
-            </li>
-            <li>
-              <a href={contactConfig.youtube} target="_blank" rel="noreferrer" className="hover:text-white">
-                YouTube
-              </a>
-            </li>
-            <li>
-              <a href={contactConfig.facebook} target="_blank" rel="noreferrer" className="hover:text-white">
-                Facebook
-              </a>
-            </li>
+            {contactLinks.length === 0 && (
+              <li><Link to="/book" className="hover:text-white">{t('nav.bookConsultation')}</Link></li>
+            )}
+            {contactLinks.map((c) => (
+              <li key={c.label}>
+                <a href={c.href} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer" className="break-all hover:text-white">
+                  {c.label}
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
       </div>

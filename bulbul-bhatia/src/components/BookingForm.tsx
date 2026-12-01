@@ -1,6 +1,6 @@
 import { FormEvent, useState } from 'react'
 import { useLanguage } from '../i18n/LanguageContext'
-import { whatsappLink } from '../data/contact'
+import { hasWhatsApp, whatsappLink } from '../data/contact'
 
 interface FormState {
   name: string
@@ -40,7 +40,7 @@ export default function BookingForm({ defaultService, defaultType }: Props) {
     consultationType: defaultType ?? 'astrology',
   })
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({})
-  const [status, setStatus] = useState<'idle' | 'success'>('idle')
+  const [status, setStatus] = useState<'idle' | 'success' | 'unavailable'>('idle')
 
   const types: [string, string][] = [
     ['astrology', t('booking.types.astrology')],
@@ -81,6 +81,10 @@ export default function BookingForm({ defaultService, defaultType }: Props) {
       form.time && `Preferred time: ${form.time}`,
       form.message.trim() && `Message: ${form.message.trim()}`,
     ].filter(Boolean)
+    if (!hasWhatsApp) {
+      setStatus('unavailable')
+      return
+    }
     window.open(whatsappLink(lines.join('\n')), '_blank', 'noopener')
     setStatus('success')
   }
@@ -213,12 +217,17 @@ export default function BookingForm({ defaultService, defaultType }: Props) {
           <button type="submit" className="btn-primary">
             {t('booking.submit')}
           </button>
-          <a href={whatsappLink()} target="_blank" rel="noreferrer" className="btn-secondary">
-            {t('booking.whatsapp')}
-          </a>
+          {hasWhatsApp && (
+            <a href={whatsappLink()} target="_blank" rel="noreferrer" className="btn-secondary">
+              {t('booking.whatsapp')}
+            </a>
+          )}
         </div>
 
         <div className="sm:col-span-2" role="status" aria-live="polite">
+          {status === 'unavailable' && (
+            <p className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">{t('booking.unavailable')}</p>
+          )}
           {status === 'success' && (
             <p className="rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{t('booking.success')}</p>
           )}

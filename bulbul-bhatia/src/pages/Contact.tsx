@@ -1,7 +1,7 @@
 import { FormEvent, useState } from 'react'
 import PageHero from '../components/PageHero'
 import { useLanguage } from '../i18n/LanguageContext'
-import { contactConfig, whatsappLink } from '../data/contact'
+import { contactConfig, hasWhatsApp, whatsappLink } from '../data/contact'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -24,10 +24,15 @@ export default function Contact() {
   }
 
   const cards = [
-    { label: t('contact.phone'), value: contactConfig.phone, href: `tel:${contactConfig.phone}` },
-    { label: t('contact.email'), value: contactConfig.email, href: `mailto:${contactConfig.email}` },
-    { label: t('contact.whatsapp'), value: locale === 'hi' ? 'संदेश भेजें' : 'Send a message', href: whatsappLink() },
-  ]
+    contactConfig.phone && { label: t('contact.phone'), value: contactConfig.phone, href: `tel:${contactConfig.phone}` },
+    contactConfig.email && { label: t('contact.email'), value: contactConfig.email, href: `mailto:${contactConfig.email}` },
+    hasWhatsApp && { label: t('contact.whatsapp'), value: locale === 'hi' ? 'संदेश भेजें' : 'Send a message', href: whatsappLink() },
+  ].filter((c): c is { label: string; value: string; href: string } => Boolean(c))
+  const socials = [
+    contactConfig.instagram && { label: 'Instagram', href: contactConfig.instagram },
+    contactConfig.youtube && { label: 'YouTube', href: contactConfig.youtube },
+    contactConfig.facebook && { label: 'Facebook', href: contactConfig.facebook },
+  ].filter((c): c is { label: string; href: string } => Boolean(c))
 
   return (
     <>
@@ -36,6 +41,7 @@ export default function Contact() {
       <section className="bg-white py-16">
         <div className="container-page grid gap-12 lg:grid-cols-2">
           <div className="flex flex-col gap-6">
+            {cards.length > 0 && (
             <div className="grid gap-4 sm:grid-cols-3">
               {cards.map((c) => (
                 <a key={c.label} href={c.href} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer" className="card p-5">
@@ -44,20 +50,19 @@ export default function Contact() {
                 </a>
               ))}
             </div>
-            <div className="card p-5">
-              <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-royal-600">{t('contact.social')}</p>
-              <div className="flex flex-wrap gap-3">
-                <a href={contactConfig.instagram} target="_blank" rel="noreferrer" className="btn-secondary !px-4 !py-2 text-xs">
-                  Instagram
-                </a>
-                <a href={contactConfig.youtube} target="_blank" rel="noreferrer" className="btn-secondary !px-4 !py-2 text-xs">
-                  YouTube
-                </a>
-                <a href={contactConfig.facebook} target="_blank" rel="noreferrer" className="btn-secondary !px-4 !py-2 text-xs">
-                  Facebook
-                </a>
+            )}
+            {socials.length > 0 && (
+              <div className="card p-5">
+                <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-royal-600">{t('contact.social')}</p>
+                <div className="flex flex-wrap gap-3">
+                  {socials.map((s) => (
+                    <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="btn-secondary !px-4 !py-2 text-xs">
+                      {s.label}
+                    </a>
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
           </div>
 
           <div className="card p-6 sm:p-8">

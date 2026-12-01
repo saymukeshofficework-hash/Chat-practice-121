@@ -209,8 +209,8 @@
       '</div>' +
       '<div class="result-cta">' +
       '<p data-en="Want Deeper Guidance?" data-hi="गहन मार्गदर्शन चाहिए?">' + (locale === 'hi' ? 'गहन मार्गदर्शन चाहिए?' : 'Want Deeper Guidance?') + '</p>' +
-      '<p class="note" data-en="Free tools provide general information. For personalized interpretation, consult Bulbul Bhatia." data-hi="निःशुल्क टूल्स सामान्य जानकारी देते हैं। व्यक्तिगत विश्लेषण के लिए बुलबुल भाटिया से परामर्श करें।">' +
-      (locale === 'hi' ? 'निःशुल्क टूल्स सामान्य जानकारी देते हैं। व्यक्तिगत विश्लेषण के लिए बुलबुल भाटिया से परामर्श करें।' : 'Free tools provide general information. For personalized interpretation, consult Bulbul Bhatia.') +
+      '<p class="note" data-en="Free tools provide general information. For personalized interpretation, consult AstroMaya." data-hi="निःशुल्क टूल्स सामान्य जानकारी देते हैं। व्यक्तिगत विश्लेषण के लिए AstroMaya से परामर्श करें।">' +
+      (locale === 'hi' ? 'निःशुल्क टूल्स सामान्य जानकारी देते हैं। व्यक्तिगत विश्लेषण के लिए AstroMaya से परामर्श करें।' : 'Free tools provide general information. For personalized interpretation, consult AstroMaya.') +
       '</p>' +
       '<div class="actions">' +
       '<a class="btn-primary btn-sm" href="../book" data-en="Book Astrology Consultation" data-hi="ज्योतिष परामर्श बुक करें">' + (locale === 'hi' ? 'ज्योतिष परामर्श बुक करें' : 'Book Astrology Consultation') + '</a>' +
