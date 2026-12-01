@@ -215,7 +215,7 @@ export default function BookingForm({ defaultService, defaultType }: Props) {
 
         <div className="flex flex-wrap gap-3 sm:col-span-2">
           <button type="submit" className="btn-primary">
-            {t('booking.submit')}
+            {t(hasWhatsApp ? 'booking.submit' : 'booking.submitPlain')}
           </button>
           {hasWhatsApp && (
             <a href={whatsappLink()} target="_blank" rel="noreferrer" className="btn-secondary">
