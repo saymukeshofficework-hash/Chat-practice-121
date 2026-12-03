@@ -125,10 +125,10 @@ export default function CourseDetail() {
                   <dt className="font-semibold text-navy-900">{t('common.category')}</dt>
                   <dd className="text-navy-800/70">{categoryLabel}</dd>
                 </div>
-                <div>
+                {course.duration && (<div>
                   <dt className="font-semibold text-navy-900">{t('common.duration')}</dt>
                   <dd className="text-navy-800/70">{course.duration[locale]}</dd>
-                </div>
+                </div>)}
                 <div>
                   <dt className="font-semibold text-navy-900">{t('common.price')}</dt>
                   <dd className="text-base font-semibold text-rose-600">{course.price}</dd>
