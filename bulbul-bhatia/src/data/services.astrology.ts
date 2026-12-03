@@ -56,26 +56,6 @@ export const astrologyServices: Service[] = [
     },
   },
   {
-    slug: 'business-astrology',
-    category: 'astrology',
-    icon: '🏛️',
-    name: { en: 'Business Astrology', hi: 'व्यापार ज्योतिष' },
-    description: {
-      en: 'Astrological insight for business decisions, partnerships and growth periods.',
-      hi: 'व्यावसायिक निर्णयों, साझेदारी और विकास के लिए ज्योतिषीय दृष्टिकोण।',
-    },
-  },
-  {
-    slug: 'financial-astrology',
-    category: 'astrology',
-    icon: '💰',
-    name: { en: 'Financial Astrology', hi: 'वित्तीय ज्योतिष' },
-    description: {
-      en: 'Understand wealth potential, financial patterns and favourable periods.',
-      hi: 'धन क्षमता, वित्तीय पैटर्न और अनुकूल समय को समझें।',
-    },
-  },
-  {
     slug: 'love-relationship-astrology',
     category: 'astrology',
     icon: '💗',
@@ -104,36 +84,6 @@ export const astrologyServices: Service[] = [
     description: {
       en: 'General astrological perspective on health patterns — not a medical diagnosis.',
       hi: 'स्वास्थ्य पैटर्न पर सामान्य ज्योतिषीय दृष्टिकोण — यह चिकित्सा निदान नहीं है।',
-    },
-  },
-  {
-    slug: 'foreign-travel-settlement',
-    category: 'astrology',
-    icon: '✈️',
-    name: { en: 'Foreign Travel & Settlement', hi: 'विदेश यात्रा एवं निवास योग' },
-    description: {
-      en: 'Insight into prospects for travel, study or settlement abroad.',
-      hi: 'विदेश यात्रा, अध्ययन या निवास की संभावनाओं की जानकारी।',
-    },
-  },
-  {
-    slug: 'child-progeny-astrology',
-    category: 'astrology',
-    icon: '👶',
-    name: { en: 'Child & Progeny Astrology', hi: 'संतान ज्योतिष' },
-    description: {
-      en: 'Guidance on progeny-related questions based on your birth chart.',
-      hi: 'आपकी जन्म कुंडली के आधार पर संतान से जुड़े प्रश्नों पर मार्गदर्शन।',
-    },
-  },
-  {
-    slug: 'property-vehicle-astrology',
-    category: 'astrology',
-    icon: '🏠',
-    name: { en: 'Property & Vehicle Astrology', hi: 'संपत्ति एवं वाहन ज्योतिष' },
-    description: {
-      en: 'Understand favourable periods for property and vehicle purchase.',
-      hi: 'संपत्ति एवं वाहन खरीद के लिए अनुकूल समय को समझें।',
     },
   },
   {
@@ -218,16 +168,6 @@ export const astrologyServices: Service[] = [
     },
   },
   {
-    slug: 'monthly-horoscope',
-    category: 'astrology',
-    icon: '🗓️',
-    name: { en: 'Monthly Horoscope', hi: 'मासिक राशिफल' },
-    description: {
-      en: 'A month-by-month look at trends relevant to your sign.',
-      hi: 'आपकी राशि से जुड़े रुझानों का माह-दर-माह विवरण।',
-    },
-  },
-  {
     slug: 'prashna-kundli',
     category: 'astrology',
     icon: '❓',
@@ -246,36 +186,6 @@ export const astrologyServices: Service[] = [
     description: {
       en: 'Simple, personalized remedies to support balance in your chart.',
       hi: 'आपकी कुंडली में संतुलन बनाए रखने हेतु सरल, व्यक्तिगत उपाय।',
-    },
-  },
-  {
-    slug: 'rudraksha-consultation',
-    category: 'astrology',
-    icon: '📿',
-    name: { en: 'Rudraksha Consultation', hi: 'रुद्राक्ष परामर्श' },
-    description: {
-      en: 'Guidance on Rudraksha selection based on your chart and needs.',
-      hi: 'आपकी कुंडली एवं आवश्यकताओं के आधार पर रुद्राक्ष चयन पर मार्गदर्शन।',
-    },
-  },
-  {
-    slug: 'vastu-consultation',
-    category: 'astrology',
-    icon: '🧭',
-    name: { en: 'Vastu Consultation', hi: 'वास्तु परामर्श' },
-    description: {
-      en: 'Practical Vastu guidance for home and workspace harmony.',
-      hi: 'घर एवं कार्यस्थल में सामंजस्य के लिए व्यावहारिक वास्तु मार्गदर्शन।',
-    },
-  },
-  {
-    slug: 'graha-shanti',
-    category: 'astrology',
-    icon: '🔥',
-    name: { en: 'Graha Shanti', hi: 'ग्रह शांति' },
-    description: {
-      en: 'Guidance on traditional practices for easing challenging planetary influences.',
-      hi: 'कठिन ग्रह प्रभावों को शांत करने की पारंपरिक विधियों पर मार्गदर्शन।',
     },
   },
 ]
