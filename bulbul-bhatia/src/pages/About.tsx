@@ -5,51 +5,11 @@ import { useLanguage } from '../i18n/LanguageContext'
 
 const sections = [
   {
-    key: 'who',
-    title: { en: 'What is AstroMaya?', hi: 'AstroMaya क्या है?' },
+    key: 'astrologer',
+    title: { en: 'About the Astrologer', hi: 'ज्योतिषी के बारे में' },
     body: {
-      en: 'AstroMaya is a Tarot, astrology and online learning practice that works with people seeking clarity through Tarot and Astrology — through personal consultations, and by guiding students who want to learn the craft themselves.',
-      hi: 'AstroMaya एक टैरो, ज्योतिष एवं ऑनलाइन शिक्षा मंच है, जो टैरो एवं ज्योतिष के माध्यम से स्पष्टता चाहने वाले लोगों के साथ काम करता है — परामर्श के माध्यम से, और स्वयं यह कला सीखने वाले छात्रों के मार्गदर्शन के माध्यम से भी।',
-    },
-  },
-  {
-    key: 'approach',
-    title: { en: 'Her Approach', hi: 'उनका दृष्टिकोण' },
-    body: {
-      en: 'Every consultation is grounded, honest and centred on the person in front of her — not generic or one-size-fits-all. The goal is always clarity, not dependency.',
-      hi: 'हर परामर्श सहज, ईमानदार और सामने बैठे व्यक्ति पर केंद्रित होता है — सामान्य या एक जैसा नहीं। लक्ष्य हमेशा स्पष्टता होता है, निर्भरता नहीं।',
-    },
-  },
-  {
-    key: 'tarotJourney',
-    title: { en: 'Tarot Journey', hi: 'टैरो यात्रा' },
-    body: {
-      en: 'AstroMaya’s relationship with Tarot is built on consistent, thoughtful practice — reading the cards as a tool for reflection and insight rather than fixed fortune-telling.',
-      hi: 'टैरो के साथ AstroMaya का संबंध निरंतर, विचारशील अभ्यास पर आधारित है — कार्ड्स को चिंतन एवं अंतर्दृष्टि के साधन के रूप में देखना, न कि निश्चित भविष्यवाणी के रूप में।',
-    },
-  },
-  {
-    key: 'astrologyJourney',
-    title: { en: 'Astrology Journey', hi: 'ज्योतिष यात्रा' },
-    body: {
-      en: 'Her astrology practice draws on traditional Vedic principles, applied thoughtfully to the real, present-day questions her clients and students bring to her.',
-      hi: 'उनका ज्योतिष अभ्यास पारंपरिक वैदिक सिद्धांतों पर आधारित है, जिसे उनके ग्राहकों एवं छात्रों के वास्तविक, वर्तमान प्रश्नों पर विचारपूर्वक लागू किया जाता है।',
-    },
-  },
-  {
-    key: 'teaching',
-    title: { en: 'Teaching Philosophy', hi: 'शिक्षण दर्शन' },
-    body: {
-      en: 'Courses are structured to build genuine understanding step by step — from foundational concepts to confident, independent practice — rather than shortcuts or memorized scripts.',
-      hi: 'कोर्स चरण-दर-चरण वास्तविक समझ बनाने के लिए संरचित हैं — मूलभूत अवधारणाओं से लेकर आत्मविश्वासपूर्ण, स्वतंत्र अभ्यास तक — न कि शॉर्टकट या रटी हुई स्क्रिप्ट के माध्यम से।',
-    },
-  },
-  {
-    key: 'consultation',
-    title: { en: 'Consultation Approach', hi: 'परामर्श दृष्टिकोण' },
-    body: {
-      en: 'Sessions are conducted online, in a calm and judgement-free space, with the aim of leaving you with clarity you can act on.',
-      hi: 'सत्र ऑनलाइन, एक शांत एवं निर्णय-मुक्त वातावरण में आयोजित किए जाते हैं, जिसका उद्देश्य आपको ऐसी स्पष्टता देना है जिस पर आप कार्य कर सकें।',
+      en: 'Welcome to AstroMaya! I am a Vedic Astrology practitioner with over three years of experience in studying birth charts and interpreting planetary influences. My work focuses on understanding planetary combinations and their impact on different aspects of life. Along with Vedic Astrology, I also offer Tarot Readings and Handwriting Analysis. Through AstroMaya, I aim to share my knowledge and provide clear, practical and meaningful guidance to help people understand their life situations better.',
+      hi: 'AstroMaya में आपका स्वागत है! मैं एक वैदिक ज्योतिष साधक हूँ और मुझे जन्म कुंडलियों के अध्ययन तथा ग्रहों के प्रभावों की व्याख्या में तीन वर्ष से अधिक का अनुभव है। मेरा कार्य ग्रहों के योगों और जीवन के विभिन्न पहलुओं पर उनके प्रभाव को समझने पर केंद्रित है। वैदिक ज्योतिष के साथ-साथ मेरी सेवाओं में टैरो रीडिंग और हस्तलेख विश्लेषण भी शामिल हैं। AstroMaya के माध्यम से मेरा उद्देश्य अपना ज्ञान साझा करना और स्पष्ट, व्यावहारिक एवं सार्थक मार्गदर्शन देना है, ताकि लोग अपनी जीवन परिस्थितियों को बेहतर ढंग से समझ सकें।',
     },
   },
 ]
