@@ -30,8 +30,8 @@ export const astrologyCourses: Course[] = [
       { en: 'Planets, Signs & Houses', hi: 'ग्रह, राशियां एवं भाव' },
       { en: 'Reading a Basic Birth Chart', hi: 'बेसिक जन्म कुंडली पढ़ना' },
     ],
-    duration: { en: '15 Days', hi: '15 दिन' },
-    price: '₹799',
+    duration: { en: '5-7 Days', hi: '5-7 दिन' },
+    price: '₹699',
   },
   {
     slug: 'astrology-course-advanced',
@@ -57,8 +57,8 @@ export const astrologyCourses: Course[] = [
       { en: 'Dasha & Transit Technique', hi: 'दशा एवं गोचर तकनीक' },
       { en: 'Applied Practice with Real Charts', hi: 'वास्तविक कुंडलियों के साथ व्यावहारिक अभ्यास' },
     ],
-    duration: { en: '1 Month', hi: '1 माह' },
-    price: '₹1,999',
+    duration: { en: '10-15 Days', hi: '10-15 दिन' },
+    price: '₹1,239',
   },
 ]
 
@@ -87,8 +87,8 @@ export const tarotCourses: Course[] = [
       { en: 'Major & Minor Arcana', hi: 'मेजर एवं माइनर आर्काना' },
       { en: 'Simple Spreads & Guided Practice', hi: 'सरल स्प्रेड एवं निर्देशित अभ्यास' },
     ],
-    duration: { en: '15 Days', hi: '15 दिन' },
-    price: '₹799',
+    duration: { en: '5-7 Days', hi: '5-7 दिन' },
+    price: '₹699',
   },
   {
     slug: 'tarot-course-advanced',
@@ -114,8 +114,8 @@ export const tarotCourses: Course[] = [
       { en: 'Card Combinations & Reversals', hi: 'कार्ड संयोजन एवं उल्टे कार्ड' },
       { en: 'Applied Practice with Real Questions', hi: 'वास्तविक प्रश्नों के साथ व्यावहारिक अभ्यास' },
     ],
-    duration: { en: '1 Month', hi: '1 माह' },
-    price: '₹1,999',
+    duration: { en: '10-15 Days', hi: '10-15 दिन' },
+    price: '₹1,419',
   },
 ]
 
@@ -143,8 +143,7 @@ export const handwritingCourses: Course[] = [
       { en: 'Reading Letter Shape, Slant & Spacing', hi: 'अक्षर आकार, झुकाव एवं दूरी पढ़ना' },
       { en: 'Signature Analysis & Guided Practice', hi: 'हस्ताक्षर विश्लेषण एवं निर्देशित अभ्यास' },
     ],
-    duration: { en: '10 Days', hi: '10 दिन' },
-    price: '₹499',
+    price: '₹699',
   },
 ]
 

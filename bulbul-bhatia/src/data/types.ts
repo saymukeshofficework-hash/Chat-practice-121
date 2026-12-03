@@ -28,7 +28,7 @@ export interface Course {
   whatYouLearn: Bilingual[]
   whoItsFor: Bilingual
   modules: Bilingual[]
-  duration: Bilingual
+  duration?: Bilingual
   price: string
 }
 

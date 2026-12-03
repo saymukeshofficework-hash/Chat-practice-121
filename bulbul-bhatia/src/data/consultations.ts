@@ -8,7 +8,7 @@ export const consultations: Consultation[] = [
   {
     slug: 'astrology-consultation',
     name: { en: 'Astrology Consultation', hi: 'ज्योतिष परामर्श' },
-    price: { en: '₹499 per Kundli', hi: '₹499 प्रति कुंडली' },
+    price: { en: '₹519 per Person', hi: '₹519 प्रति व्यक्ति' },
     description: {
       en: 'A personalized astrology consultation based on your birth chart.',
       hi: 'आपकी जन्म कुंडली के आधार पर एक व्यक्तिगत ज्योतिष परामर्श।',
@@ -19,7 +19,7 @@ export const consultations: Consultation[] = [
   {
     slug: 'tarot-consultation',
     name: { en: 'Tarot Consultation', hi: 'टैरो परामर्श' },
-    price: { en: '₹499 per Person', hi: '₹499 प्रति व्यक्ति' },
+    price: { en: '₹339 per Session', hi: '₹339 प्रति सत्र' },
     description: {
       en: 'A personalized Tarot reading for clarity on your questions.',
       hi: 'आपके प्रश्नों पर स्पष्टता के लिए एक व्यक्तिगत टैरो रीडिंग।',
@@ -30,7 +30,7 @@ export const consultations: Consultation[] = [
   {
     slug: 'handwriting-signature-analysis',
     name: { en: 'Handwriting & Signature Analysis', hi: 'हस्तलेख एवं हस्ताक्षर विश्लेषण' },
-    price: { en: '₹199 per Person', hi: '₹199 प्रति व्यक्ति' },
+    price: { en: '₹249 per Person', hi: '₹249 प्रति व्यक्ति' },
     description: {
       en: 'Personality insight based on your handwriting and signature style.',
       hi: 'आपके हस्तलेख एवं हस्ताक्षर की शैली के आधार पर व्यक्तित्व अंतर्दृष्टि।',

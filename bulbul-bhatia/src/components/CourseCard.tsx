@@ -47,10 +47,10 @@ export default function CourseCard({ course }: { course: Course }) {
         <h3 className="text-lg font-semibold text-navy-900">{course.title[locale]}</h3>
         <p className="flex-1 text-sm leading-relaxed text-navy-800/70">{course.description[locale]}</p>
         <dl className="grid grid-cols-2 gap-2 text-xs text-navy-800/60">
-          <div>
+          {course.duration && (<div>
             <dt className="font-semibold">{t('common.duration')}</dt>
             <dd>{course.duration[locale]}</dd>
-          </div>
+          </div>)}
           <div>
             <dt className="font-semibold">{t('common.price')}</dt>
             <dd className="text-sm font-semibold text-rose-600">{course.price}</dd>
