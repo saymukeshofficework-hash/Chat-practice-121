@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import links from "./index-links.json";
+import sources from "./source-links.json";
+const sourceLinks=sources as Record<string,{url:string;x:number;y:number;w:number;h:number}[]>;
 
 type Props={
   id:number; title:string; pages:number;
@@ -77,6 +79,9 @@ export function ContactReader({id,title,pages,load,exit,denied,openClass}:Props)
               onClick={()=>openClass(link.id)}
               className="absolute rounded-sm border border-transparent hover:border-blue-600 hover:bg-blue-300/25 focus-visible:outline-2 focus-visible:outline-blue-700"
               style={{left:`${link.x}%`,top:`${link.y}%`,width:`${link.w}%`,height:`${link.h}%`}}/>)}
+            {id!==0&&sourceLinks[`${id}/${page}`]?.map(({url,x,y,w,h},i)=><a key={i} href={url} target="_blank" rel="noopener noreferrer" aria-label={url.includes("youtube.com")?"YouTube पर मूल कक्षा":"NIOS संदर्भ खोलें"}
+              className="absolute rounded-sm border border-transparent hover:border-blue-600 hover:bg-blue-300/25 focus-visible:outline-2 focus-visible:outline-blue-700"
+              style={{left:`${x}%`,top:`${y}%`,width:`${w}%`,height:`${h}%`}}/>)}
           </div>
         </div> : <div className="grid min-h-52 place-items-center text-center" role="status">
           {failed?<div className="space-y-3"><p>पन्ना नहीं खुला।</p><button type="button" className={controlClass} onClick={()=>setRetry(r=>r+1)}>फिर कोशिश करें</button></div>:<p>पन्ना {page} खुल रहा है…</p>}
