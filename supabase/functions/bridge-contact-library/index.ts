@@ -32,8 +32,9 @@ Deno.serve(async (req) => {
     const body = await req.json().catch(() => null);
     if (body?.action === "status") return json({ expiresAt: pass.expires_at });
     const id = body?.id;
-    if (body?.action !== "pdf" || !Number.isInteger(id) || id < 1 || id > 40) return json({ error: "invalid_request" }, 400);
-    const name = `class-${String(id).padStart(2, "0")}.pdf`;
+    const isIndex = body?.action === "index";
+    if (!isIndex && (body?.action !== "pdf" || !Number.isInteger(id) || id < 1 || id > 40)) return json({ error: "invalid_request" }, 400);
+    const name = isIndex ? "contact-index.pdf" : `class-${String(id).padStart(2, "0")}.pdf`;
     const file = await fetch(`${base}/storage/v1/object/authenticated/bridge-contact-keynotes/${name}`, { headers: privateHeaders });
     if (!file.ok || !file.body) return json({ error: "pdf_unavailable" }, 503);
     return new Response(file.body, { headers: { ...cors, "Content-Type": "application/pdf", "Content-Disposition": `inline; filename="${name}"` } });
