@@ -2,6 +2,7 @@
 
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import catalogue from "./catalog.json";
+import { ContactReader } from "./ContactReader";
 
 const project = "https://ovaubhekxjtkodkhsybg.supabase.co";
 const key = "sb_publishable_LXYxPPuR4tX7vGyWg7NIyA_-F_ieSGW";
@@ -17,12 +18,12 @@ function normalize(value:string) {
   if (digits.length === 12 && digits.startsWith("91")) return `${digits}@students.tettesthub.app`;
   return email;
 }
-function library(token:string, payload:Record<string, unknown>) {
+function library(token:string, payload:Record<string, unknown>, signal?:AbortSignal) {
   return fetch(`${project}/functions/v1/bridge-contact-library`, {
     method:"POST",
     headers:{apikey:key,Authorization:`Bearer ${token}`,"Content-Type":"application/json"},
     body:JSON.stringify(payload),
-    cache:"no-store",
+    cache:"no-store", signal,
   });
 }
 type State = "check"|"signed-out"|"locked"|"ready"|"error";
@@ -33,18 +34,17 @@ export function BridgeLibrary() {
   const [expires,setExpires] = useState("");
   const [notice,setNotice] = useState("");
   const [busy,setBusy] = useState(false);
-  const [active,setActive] = useState<number|null>(null);
+  const [doc,setDoc] = useState<number|null>(null);
   const [query,setQuery] = useState("");
   const [jump,setJump] = useState<number|null>(null);
-  const [file,setFile] = useState<{url:string;id:number}|null>(null);
 
   const reset = useCallback((msg = "") => {
     try { sessionStorage.removeItem(sessionKey); } catch {}
     try { localStorage.removeItem(sessionKey); } catch {}
-    setState("signed-out"); setToken(""); setExpires(""); setFile(null); setNotice(msg);
+    setState("signed-out"); setToken(""); setExpires(""); setDoc(null); setNotice(msg);
   }, []);
   const check = useCallback(async (t:string) => {
-    setState("check"); setNotice(""); setFile(null);
+    setState("check"); setNotice(""); setDoc(null);
     try {
       const r=await library(t,{action:"status"});
       if (r.status===401) return reset("कृपया फिर से लॉगिन करें।");
@@ -74,7 +74,6 @@ export function BridgeLibrary() {
     window.addEventListener("storage",receive);
     return () => window.removeEventListener("storage",receive);
   }, [check, reset]);
-  useEffect(() => () => {if(file) URL.revokeObjectURL(file.url);}, [file]);
 
   async function signIn(e:FormEvent<HTMLFormElement>) {
     e.preventDefault(); if(busy) return;
@@ -100,19 +99,13 @@ export function BridgeLibrary() {
     finally {setBusy(false);}
   }
 
-  async function readNote(id:number) {
-    if(active!==null) return;
-    setActive(id);setNotice("");setFile(null);
-    try {
-      const r=await library(token,id===0 ? {action:"index"} : {action:"pdf",id});
-      if (r.status===401) {reset("कृपया फिर से लॉगिन करें।");return;}
-      if (r.status===403) {setState("locked");return;}
-      if (!r.ok || !r.headers.get("Content-Type")?.startsWith("application/pdf")) {setNotice("PDF नहीं खुली। दोबारा कोशिश करें।");return;}
-      const url=URL.createObjectURL(await r.blob());
-      setFile({id,url});
-    } catch {setNotice("PDF नहीं खुली। इंटरनेट जाँचकर फिर कोशिश करें।");}
-    finally {setActive(null);}
-  }
+  const loadPage=useCallback((id:number,page:number,signal:AbortSignal)=>library(token,{action:"page",id,page},signal),[token]);
+  const accessDenied=useCallback((status:number)=>{
+    setDoc(null);
+    if(status===401) reset("कृपया फिर से लॉगिन करें।");
+    else setState("locked");
+  },[reset]);
+  const selected=catalogue.find(row=>Number(row[0])===doc);
 
   const matching=catalogue.filter((row) => {
     if (jump!==null) return Number(row[0])===jump;
@@ -147,10 +140,8 @@ export function BridgeLibrary() {
       </div>
       {jump===null ? <>
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-lime-300 bg-lime-50 p-4">
-          <div><h3 className="font-bold">क्लिक करने योग्य PDF इंडेक्स</h3><p className="text-sm text-slate-700">क्रमांक, दिनांक, अध्याय और सत्र। हर लिंक संबंधित क्लास पर ले जाएगा।</p></div>
-          {file?.id===0
-            ? <div className="flex flex-wrap gap-2"><a className="btn-primary" href={file.url} target="_blank" rel="noopener">इंडेक्स खोलें</a><a className="btn-outline" href={file.url} download="TETTESTHUB-Bridge-Course-Index.pdf">PDF सहेजें</a></div>
-            : <button className="btn-primary" disabled={active!==null} onClick={()=>void readNote(0)}>{active===0?"इंडेक्स आ रहा है…":"इंडेक्स PDF देखें"}</button>}
+          <div><h3 className="font-bold">क्लिक करने योग्य इंडेक्स</h3><p className="text-sm text-slate-700">क्रमांक, दिनांक, अध्याय और सत्र। हर लिंक संबंधित क्लास पर ले जाएगा।</p></div>
+          <button className="btn-primary" onClick={()=>setDoc(0)}>इंडेक्स रीडर में खोलें</button>
         </div>
         <label className="grid max-w-xl gap-1">अध्याय, तारीख या सत्र खोजें<input className="rounded-xl border p-3" value={query} onChange={e=>setQuery(e.target.value)} placeholder="जैसे: गणित या 10 नवंबर" /></label>
       </> : <a href="/bridge-course/" className="inline-flex font-semibold underline">सभी क्लास की विषय-सूची पर लौटें</a>}
@@ -159,12 +150,13 @@ export function BridgeLibrary() {
           const date=String(day),id=Number(number);
           return <li key={id} className="flex flex-wrap items-center justify-between gap-2 py-3">
             <div className="min-w-0 flex-1 basis-52"><p className="font-semibold">{number}. {title}</p><p className="text-sm text-slate-600">{date.slice(8)} {months[date.slice(5,7)]} 2026 · सत्र {session} · {pages} पेज</p></div>
-            {file?.id===id ? <div className="flex flex-wrap gap-2"><a className="btn-primary" href={file.url} target="_blank" rel="noopener">PDF खोलें</a><a className="btn-outline" href={file.url} download={`TETTESTHUB-Contact-Class-${id}.pdf`}>सहेजें</a></div> : <button className="btn-outline" disabled={active!==null} onClick={()=>void readNote(id)}>{active===id?"PDF आ रही है…":jump===null?"क्लिक करें":"क्लास की PDF खोलें"}</button>}
+            <button className="btn-outline" onClick={()=>setDoc(id)}>{jump===null?"पढ़ें":"क्लास का नोट पढ़ें"}</button>
           </li>;
         })}
       </ol>
       {matching.length===0 && <p>कोई सत्र नहीं मिला। दूसरी तारीख या शब्द लिखें।</p>}
     </>}
-    {token && <button className="text-sm underline" disabled={state==="check"||active!==null} onClick={()=>reset()}>इस लाइब्रेरी से लॉगआउट</button>}
+    {state==="ready" && doc!==null && <ContactReader key={doc} id={doc} title={doc===0?"क्लास की विषय-सूची":String(selected?.[3]??"Contact क्लास")} pages={doc===0?2:Number(selected?.[4]??1)} load={loadPage} denied={accessDenied} exit={()=>setDoc(null)} openClass={setDoc}/>}
+    {token && <button className="text-sm underline" disabled={state==="check"} onClick={()=>reset()}>इस लाइब्रेरी से लॉगआउट</button>}
   </section>;
 }

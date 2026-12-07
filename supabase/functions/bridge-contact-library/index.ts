@@ -32,12 +32,20 @@ Deno.serve(async (req) => {
     const body = await req.json().catch(() => null);
     if (body?.action === "status") return json({ expiresAt: pass.expires_at });
     const id = body?.id;
-    const isIndex = body?.action === "index";
-    if (!isIndex && (body?.action !== "pdf" || !Number.isInteger(id) || id < 1 || id > 40)) return json({ error: "invalid_request" }, 400);
-    const name = isIndex ? "contact-index.pdf" : `class-${String(id).padStart(2, "0")}.pdf`;
-    const file = await fetch(`${base}/storage/v1/object/authenticated/bridge-contact-keynotes/${name}`, { headers: privateHeaders });
-    if (!file.ok || !file.body) return json({ error: "pdf_unavailable" }, 503);
-    return new Response(file.body, { headers: { ...cors, "Content-Type": "application/pdf", "Content-Disposition": `inline; filename="${name}"` } });
+    if (body?.action === "page") {
+      const page=body?.page;
+      if (!Number.isInteger(id)||id<0||id>40||!Number.isInteger(page)||page<1||page>(id===0?2:30)) {
+        return json({error:"invalid_request"},400);
+      }
+      const filePath=`${String(id).padStart(2,"0")}/${String(page).padStart(2,"0")}.webp`;
+      const target=await fetch(`${base}/storage/v1/object/authenticated/bridge-contact-pages/${filePath}`,{headers:privateHeaders});
+      if(target.status===404)return json({error:"page_not_found"},404);
+      if(!target.ok||!target.body)return json({error:"temporarily_unavailable"},503);
+      return new Response(target.body,{headers:{...cors,"Content-Type":"image/webp","Content-Disposition":"inline"}});
+    }
+    // Old clients cannot retrieve original PDFs. An on-site reader is required.
+    if(body?.action==="pdf"||body?.action==="index")return json({error:"read_only"},403);
+    return json({error:"invalid_request"},400);
   } catch {
     return json({ error: "temporarily_unavailable" }, 503);
   }
