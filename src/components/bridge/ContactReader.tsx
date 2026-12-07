@@ -11,12 +11,33 @@ type Props={
   exit:()=>void; denied:(status:number)=>void; openClass:(id:number)=>void;
 };
 
+const indexWarmMs=8000;
+type IndexPage={blob:Promise<Blob|null>; controller:AbortController; expires:number; timer:ReturnType<typeof setTimeout>};
+
 export function ContactReader({id,title,pages,load,exit,denied,openClass}:Props){
   const dialog=useRef<HTMLDialogElement>(null);
   const scroll=useRef<HTMLDivElement>(null);
   const [page,setPage]=useState(1), [zoom,setZoom]=useState(100);
   const [image,setImage]=useState(""),[failed,setFailed]=useState(false),[retry,setRetry]=useState(0);
   const [ready,setReady]=useState(false);
+  const indexPages=useRef(new Map<number,IndexPage>());
+  const warmIndex=useCallback((target:number,data?:Blob)=>{
+    if(id!==0||target<1||target>pages)return;
+    const old=indexPages.current.get(target);
+    if(old && old.expires>Date.now())return;
+    if(!data && (navigator as Navigator & {connection?:{saveData?:boolean}}).connection?.saveData)return;
+    if(old){clearTimeout(old.timer);old.controller.abort();}
+    const controller=new AbortController();
+    const blob=data?Promise.resolve(data):load(id,target,controller.signal)
+      .then(r=>r.ok&&r.headers.get("Content-Type")?.startsWith("image/webp")?r.blob():null)
+      .catch(()=>null);
+    const timer=setTimeout(()=>{indexPages.current.delete(target);controller.abort();},indexWarmMs);
+    indexPages.current.set(target,{blob,controller,expires:Date.now()+indexWarmMs,timer});
+  },[id,load,pages]);
+  useEffect(()=>()=>{
+    for(const record of indexPages.current.values()){clearTimeout(record.timer);record.controller.abort();}
+    indexPages.current.clear();
+  },[id,load]);
   useEffect(()=>{
     const node=dialog.current;
     if(node&&!node.open)node.showModal();
@@ -39,18 +60,27 @@ export function ContactReader({id,title,pages,load,exit,denied,openClass}:Props)
     setImage(""); setFailed(false);
     void (async()=>{
       try{
-        const r=await load(id,page,control.signal);
+        const warmed=id===0?indexPages.current.get(page):undefined;
+        let data=warmed&&warmed.expires>Date.now()?await warmed.blob:null;
         if(control.signal.aborted)return;
-        if(r.status===401||r.status===403){denied(r.status);return;}
-        if(!r.ok||!r.headers.get("Content-Type")?.startsWith("image/webp")){setFailed(true);return;}
-        const data=await r.blob();
+        if(!data){
+          const r=await load(id,page,control.signal);
+          if(control.signal.aborted)return;
+          if(r.status===401||r.status===403){denied(r.status);return;}
+          if(!r.ok||!r.headers.get("Content-Type")?.startsWith("image/webp")){setFailed(true);return;}
+          data=await r.blob();
+        }
         if(control.signal.aborted)return;
         url=URL.createObjectURL(data);
         setImage(url);
+        if(id===0){
+          warmIndex(page,data);
+          warmIndex(page===1?2:1);
+        }
       }catch{if(!control.signal.aborted)setFailed(true);}
     })();
     return ()=>{control.abort(); if(url)URL.revokeObjectURL(url);};
-  },[id,page,ready,retry,load,denied]);
+  },[id,page,ready,retry,load,denied,warmIndex]);
   const turn=useCallback((step:number)=>setPage(p=>Math.min(pages,Math.max(1,p+step))),[pages]);
   const controlClass="min-h-10 rounded-xl border border-slate-400/55 px-3 py-2 text-sm font-semibold text-white disabled:opacity-35";
   return <dialog ref={dialog}
@@ -72,7 +102,7 @@ export function ContactReader({id,title,pages,load,exit,denied,openClass}:Props)
       <div ref={scroll} className="min-h-0 flex-1 overflow-auto overscroll-contain bg-slate-800 p-2 sm:p-5" aria-busy={!image&&!failed} onContextMenu={e=>e.preventDefault()}>
         {image ? <div className="mx-auto min-w-0" style={{width:`${zoom}%`,maxWidth:`${(zoom/100)*850}px`}}>
           <div className="relative shadow-lg">
-            {/* Reader images are granted Blob URLs and deliberately never optimized or prefetched publicly. */}
+            {/* Reader images are granted Blob URLs; only the two authorized index pages may be warmed. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={image} alt={`${title}, पृष्ठ ${page} / ${pages}`} draggable={false} className="block w-full select-none bg-white"/>
             {id===0 && links[page-1]?.map(link=><button key={link.id} type="button" title={`क्लास ${link.id} खोलें`} aria-label={`क्लास ${link.id} खोलें`}
