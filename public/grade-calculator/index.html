@@ -62,8 +62,6 @@ h1 { margin: 0; line-height: 1.22; font-weight: 850; font-size: clamp(2.4rem, 7v
 .intro { margin: 14px 0 0; color: #e4edfb; font-size: clamp(.98rem, 2.3vw, 1.13rem); }
 main { padding-block: 31px 40px; }
 .calculator {
-  display: grid;
-  grid-template-columns: minmax(0, 1.37fr) minmax(0, 1fr);
   border: 1px solid var(--line);
   background: #fffefa;
   border-radius: 23px;
@@ -119,27 +117,33 @@ button { min-height: 46px; padding: 8px 19px; border-radius: 10px; font-weight: 
   background: radial-gradient(ellipse at 87% 0%, #184a83, transparent 67%), var(--navy);
   color: white;
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 17px;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(14px, 4vw, 30px);
   align-items: center;
-  padding: 24px 25px;
-  border-left: 4px solid var(--gold);
+  padding: clamp(16px, 4vw, 32px);
+  border-bottom: 4px solid var(--gold);
 }
-.grade {
+.result-ring {
   display: grid;
-  place-items: center;
-  width: 88px;
-  height: 88px;
-  background: var(--gold);
-  color: var(--navy-deep);
-  font-size: 2.55rem;
-  font-weight: 900;
-  border-radius: 21px;
-  line-height: 1;
+  width: clamp(104px, 25vw, 148px);
+  aspect-ratio: 1;
+  padding: 7px;
+  border-radius: 50%;
+  background: conic-gradient(var(--gold) var(--progress, 0%), #49658b 0);
+}
+.result-ring-center {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 4px;
+  border-radius: 50%;
+  background: var(--navy-deep);
+  line-height: 1.1;
   font-variant-numeric: tabular-nums;
 }
-.result-title { margin: 0 0 4px; font-size: .96rem; font-weight: 750; color: #e0ecff; }
-.percent { margin: 0; font-size: 1.55rem; line-height: 1.2; font-weight: 850; font-variant-numeric: tabular-nums; }
+.grade { color: var(--gold); font-size: clamp(2rem, 6vw, 3.25rem); font-weight: 900; }
+.result-title { margin: 0; font-size: clamp(1.15rem, 4vw, 1.65rem); font-weight: 800; color: white; }
+.percent { margin: 0; font-size: clamp(.94rem, 3.7vw, 1.3rem); font-weight: 800; }
 .range { margin: 8px 0 0; color: #e0ecff; font-size: .89rem; }
 .chart { margin-top: 33px; }
 h2 { margin: 0; font-size: clamp(1.46rem, 4vw, 2rem); line-height: 1.32; }
@@ -165,10 +169,7 @@ footer a { color: white; text-decoration-color: #ccf34a; text-underline-offset: 
   .header-inner { padding-block: 22px 31px; }
   .eyebrow { margin-top: 25px; }
   main { padding-top: 20px; }
-  .calculator { grid-template-columns: 1fr; }
   form { padding: 17px; }
-  .result { border-left: 0; border-top: 4px solid var(--gold); padding: 18px; }
-  .grade { width: 69px; height: 69px; border-radius: 15px; font-size: 2.1rem; }
   .chart { margin-top: 24px; }
 }
 @media print {
@@ -182,6 +183,9 @@ footer a { color: white; text-decoration-color: #ccf34a; text-underline-offset: 
   table { min-width: 0; font-size: 9pt; }
   th, td { padding: 5px 3px; }
   thead th, .result, .result-title, .range { color: black; background: #f6f0da; }
+  .result-ring { width: 90px; background: #dfd6bd; }
+  .result-ring-center { background: white; }
+  .grade { color: black; }
 }
 </style>
 </head>
@@ -197,6 +201,18 @@ footer a { color: white; text-decoration-color: #ccf34a; text-underline-offset: 
 
 <main>
   <section class="calculator" aria-label="ग्रेड और प्रतिशत की गणना">
+    <div class="result" aria-live="polite" aria-atomic="true">
+      <div class="result-ring" id="result-ring">
+        <div class="result-ring-center">
+          <div class="grade" id="grade">—</div>
+          <p class="percent" id="percentage" aria-label="प्रतिशत">—%</p>
+        </div>
+      </div>
+      <div>
+        <p class="result-title">आपका ग्रेड</p>
+        <p class="range" id="range">ग्रेड देखने के लिए प्राप्तांक डालें।</p>
+      </div>
+    </div>
     <form id="calculator" novalidate>
       <div class="fields">
         <fieldset class="totals">
@@ -228,14 +244,6 @@ footer a { color: white; text-decoration-color: #ccf34a; text-underline-offset: 
         <button class="secondary" type="reset">फिर से भरें</button>
       </div>
     </form>
-    <div class="result" aria-live="polite" aria-atomic="true">
-      <div class="grade" id="grade">—</div>
-      <div>
-        <p class="result-title">आपका ग्रेड</p>
-        <p class="percent" id="percentage" aria-label="प्रतिशत">—%</p>
-        <p class="range" id="range">ग्रेड देखने के लिए प्राप्तांक डालें।</p>
-      </div>
-    </div>
   </section>
 
   <section class="chart" aria-labelledby="chart-title">
@@ -280,6 +288,7 @@ const marksField = document.getElementById("marks");
 const error = document.getElementById("error");
 const grade = document.getElementById("grade");
 const percentage = document.getElementById("percentage");
+const resultRing = document.getElementById("result-ring");
 const range = document.getElementById("range");
 const chart = document.getElementById("chart-rows");
 const rows = new Map();
@@ -322,6 +331,7 @@ function calculate(requireMarks = false) {
   if (!value || message) {
     grade.textContent = "—";
     percentage.textContent = "—%";
+    resultRing.style.removeProperty("--progress");
     range.textContent = "ग्रेड देखने के लिए प्राप्तांक डालें।";
     return;
   }
@@ -330,7 +340,9 @@ function calculate(requireMarks = false) {
   const cell = row.cells[index + 1];
   cell.classList.add("match");
   grade.textContent = grades[index];
-  percentage.textContent = `${formatPercent.format((marks / total) * 100)}%`;
+  const scorePercent = (marks / total) * 100;
+  percentage.textContent = `${formatPercent.format(scorePercent)}%`;
+  resultRing.style.setProperty("--progress", `${scorePercent}%`);
   range.textContent = `${marks} / ${total} अंक · ग्रेड सीमा ${cell.textContent}`;
 }
 
