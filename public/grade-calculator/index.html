@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#082451">
+<title>ग्रेड कैलकुलेटर | TETTESTHUB</title>
+<style>
+:root {
+  color-scheme: light;
+  --navy: #082451;
+  --navy-deep: #061839;
+  --blue: #104784;
+  --cream: #fff8e6;
+  --gold: #ffcf31;
+  --ink: #0d2850;
+  --muted: #43546c;
+  --line: #dfd6bd;
+  font-family: system-ui, "Nirmala UI", Mangal, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: radial-gradient(ellipse at top right, #fce9b3, transparent 45rem), var(--cream);
+  line-height: 1.55;
+}
+main, .header-inner, .footer-inner { width: min(1040px, calc(100% - 48px)); margin-inline: auto; }
+header {
+  color: white;
+  background: radial-gradient(ellipse at 83% 65%, #144581, transparent 53%), var(--navy-deep);
+  border-bottom: 6px solid var(--gold);
+  overflow: hidden;
+}
+.header-inner { position: relative; padding: 27px 0 46px; isolation: isolate; }
+.header-inner::before, .header-inner::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  width: 560px;
+  height: 170px;
+  border-radius: 50%;
+  transform: rotate(22deg);
+  right: -336px;
+  top: -96px;
+}
+.header-inner::before { background: #fac42c; box-shadow: 0 8px 0 #fff1ba; }
+.header-inner::after { background: var(--blue); top: -121px; right: -329px; }
+.brand {
+  display: inline-block;
+  color: white;
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: .09em;
+  line-height: 1.2;
+  text-decoration: none;
+}
+.brand::after { content: ""; width: 53%; height: 3px; background: #ccf34a; display: block; margin-top: 5px; border-radius: 4px; }
+.eyebrow { margin: 36px 0 7px; color: #ffde75; font-weight: 700; font-size: 16px; }
+h1 { margin: 0; line-height: 1.22; font-weight: 850; font-size: clamp(2.4rem, 7vw, 4.5rem); }
+.intro { margin: 14px 0 0; color: #e4edfb; font-size: clamp(.98rem, 2.3vw, 1.13rem); }
+main { padding-block: 31px 40px; }
+.calculator {
+  display: grid;
+  grid-template-columns: minmax(0, 1.37fr) minmax(0, 1fr);
+  border: 1px solid var(--line);
+  background: #fffefa;
+  border-radius: 23px;
+  overflow: hidden;
+  box-shadow: 0 13px 30px #4c370d12;
+}
+form { padding: 29px; }
+.fields { display: grid; gap: 15px; }
+.totals { margin: 0; padding: 0; min-width: 0; border: 0; }
+.totals legend { padding: 0; margin-bottom: 7px; font-weight: 780; }
+.total-options { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 7px; }
+.total-option { position: relative; margin: 0; cursor: pointer; }
+.total-option input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.total-option span {
+  display: grid;
+  place-items: center;
+  min-height: 42px;
+  border: 1px solid #a3afbd;
+  border-radius: 9px;
+  background: white;
+  font-variant-numeric: tabular-nums;
+}
+.total-option input:checked + span { background: var(--gold); border-color: #906000; box-shadow: inset 0 0 0 1px #906000; }
+.total-option input:focus-visible + span { outline: 3px solid #2163b5; outline-offset: 2px; }
+.total-option:hover span { border-color: var(--navy); }
+@media (max-width: 380px) {
+  .total-options { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+label { font-weight: 780; display: block; margin-bottom: 6px; }
+input, button { font: inherit; }
+input[type="text"] {
+  width: 100%;
+  height: 53px;
+  padding: 0 12px;
+  border: 1px solid #a3afbd;
+  border-radius: 11px;
+  background: white;
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 670;
+}
+input::placeholder { color: #586981; opacity: 1; font-weight: 500; }
+input[aria-invalid="true"] { border: 2px solid #aa2a29; }
+:focus-visible { outline: 3px solid #2163b5; outline-offset: 3px; }
+.error { color: #a32725; font-weight: 650; margin: 10px 0 0; min-height: 1.55em; font-size: .92rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 7px; }
+button { min-height: 46px; padding: 8px 19px; border-radius: 10px; font-weight: 800; cursor: pointer; }
+.primary { background: var(--gold); color: var(--navy-deep); border: 1px solid #e4ac09; }
+.primary:hover { background: #ffdb62; }
+.secondary { background: transparent; color: var(--navy); border: 1px solid #a3afbd; }
+.secondary:hover { background: #eef4fc; }
+.result {
+  background: radial-gradient(ellipse at 87% 0%, #184a83, transparent 67%), var(--navy);
+  color: white;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 17px;
+  align-items: center;
+  padding: 24px 25px;
+  border-left: 4px solid var(--gold);
+}
+.grade {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  background: var(--gold);
+  color: var(--navy-deep);
+  font-size: 2.55rem;
+  font-weight: 900;
+  border-radius: 21px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.result-title { margin: 0 0 4px; font-size: .96rem; font-weight: 750; color: #e0ecff; }
+.percent { margin: 0; font-size: 1.55rem; line-height: 1.2; font-weight: 850; font-variant-numeric: tabular-nums; }
+.range { margin: 8px 0 0; color: #e0ecff; font-size: .89rem; }
+.chart { margin-top: 33px; }
+h2 { margin: 0; font-size: clamp(1.46rem, 4vw, 2rem); line-height: 1.32; }
+.chart-title { display: flex; align-items: center; gap: 11px; }
+.chart-title::before { content: ""; width: 7px; height: 27px; border-radius: 4px; background: #de9d0d; }
+.chart p { margin: 6px 0 15px; color: var(--muted); font-size: .92rem; }
+.table-wrap { overflow: auto; border: 1px solid #c8af67; border-radius: 15px; background: #fffefa; }
+table { width: 100%; min-width: 650px; border-collapse: separate; border-spacing: 0; text-align: center; font-variant-numeric: tabular-nums; }
+th, td { padding: 9px 8px; white-space: nowrap; }
+thead th { background: var(--navy); color: white; }
+tbody th { background: #f9edc9; }
+tbody tr:nth-child(even) td { background: #faf6ea; }
+tbody tr + tr > * { border-top: 1px solid #ede5d2; }
+tr > * + * { border-left: 1px solid #dacfae70; }
+tr > :first-child { position: sticky; left: 0; }
+tbody tr.selected > * { background: #fff0bb; }
+tbody td.match { background: var(--gold); font-weight: 900; box-shadow: inset 0 0 0 2px #906000; }
+footer { border-top: 4px solid var(--gold); background: var(--navy-deep); color: #e4edfb; }
+.footer-inner { padding-block: 15px; font-size: .86rem; text-align: right; }
+footer a { color: white; text-decoration-color: #ccf34a; text-underline-offset: 4px; }
+@media (max-width: 720px) {
+  main, .header-inner, .footer-inner { width: calc(100% - 30px); }
+  .header-inner { padding-block: 22px 31px; }
+  .eyebrow { margin-top: 25px; }
+  main { padding-top: 20px; }
+  .calculator { grid-template-columns: 1fr; }
+  form { padding: 17px; }
+  .result { border-left: 0; border-top: 4px solid var(--gold); padding: 18px; }
+  .grade { width: 69px; height: 69px; border-radius: 15px; font-size: 2.1rem; }
+  .chart { margin-top: 24px; }
+}
+@media print {
+  body, header, footer { background: white; color: black; }
+  .brand, .eyebrow, .intro, footer a { color: black; }
+  .header-inner { padding-block: 0 13px; }
+  .header-inner::before, .header-inner::after, .actions { display: none; }
+  main, .header-inner, .footer-inner { width: 100%; }
+  main { padding-block: 12px; }
+  .calculator { box-shadow: none; }
+  table { min-width: 0; font-size: 9pt; }
+  th, td { padding: 5px 3px; }
+  thead th, .result, .result-title, .range { color: black; background: #f6f0da; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a class="brand" href="https://tettesthub.in/">TETTESTHUB</a>
+    <p class="eyebrow">शैक्षिक एवं सह-शैक्षिक मूल्यांकन</p>
+    <h1>ग्रेड कैलकुलेटर</h1>
+    <p class="intro">कुल अंक चुनें और प्राप्तांक डालकर अपना ग्रेड व प्रतिशत देखें।</p>
+  </div>
+</header>
+
+<main>
+  <section class="calculator" aria-label="ग्रेड और प्रतिशत की गणना">
+    <form id="calculator" novalidate>
+      <div class="fields">
+        <fieldset class="totals">
+          <legend>कुल अंक चुनें</legend>
+          <div class="total-options">
+            <label class="total-option"><input type="radio" name="total" value="20"><span>20</span></label>
+            <label class="total-option"><input type="radio" name="total" value="40"><span>40</span></label>
+            <label class="total-option"><input type="radio" name="total" value="60"><span>60</span></label>
+            <label class="total-option"><input type="radio" name="total" value="70"><span>70</span></label>
+            <label class="total-option"><input type="radio" name="total" value="80"><span>80</span></label>
+            <label class="total-option"><input type="radio" name="total" value="100" checked><span>100</span></label>
+            <label class="total-option"><input type="radio" name="total" value="150"><span>150</span></label>
+            <label class="total-option"><input type="radio" name="total" value="200"><span>200</span></label>
+            <label class="total-option"><input type="radio" name="total" value="240"><span>240</span></label>
+            <label class="total-option"><input type="radio" name="total" value="360"><span>360</span></label>
+            <label class="total-option"><input type="radio" name="total" value="400"><span>400</span></label>
+            <label class="total-option"><input type="radio" name="total" value="600"><span>600</span></label>
+          </div>
+        </fieldset>
+        <div>
+          <label for="marks">प्राप्तांक</label>
+          <input id="marks" name="marks" type="text" inputmode="numeric" autocomplete="off" required aria-describedby="error">
+        </div>
+      </div>
+      <p id="error" class="error" aria-live="polite"></p>
+      <noscript><p class="error">ग्रेड कैलकुलेटर चलाने के लिए यह पेज अपने ब्राउज़र में खोलें और JavaScript चालू रखें।</p></noscript>
+      <div class="actions">
+        <button class="primary" type="submit">ग्रेड देखें</button>
+        <button class="secondary" type="reset">फिर से भरें</button>
+      </div>
+    </form>
+    <div class="result" aria-live="polite" aria-atomic="true">
+      <div class="grade" id="grade">—</div>
+      <div>
+        <p class="result-title">आपका ग्रेड</p>
+        <p class="percent" id="percentage" aria-label="प्रतिशत">—%</p>
+        <p class="range" id="range">ग्रेड देखने के लिए प्राप्तांक डालें।</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chart" aria-labelledby="chart-title">
+    <h2 class="chart-title" id="chart-title">अंकवार ग्रेड चार्ट</h2>
+    <p id="chart-note">हर ग्रेड के लिए आवश्यक प्राप्तांक। मोबाइल पर पूरी तालिका देखने के लिए बाईं ओर स्वाइप करें।</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="chart-title" aria-describedby="chart-note">
+      <table>
+        <thead>
+          <tr><th scope="col">कुल अंक</th><th scope="col">A+</th><th scope="col">A</th><th scope="col">B+</th><th scope="col">B</th><th scope="col">C+</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th></tr>
+        </thead>
+        <tbody id="chart-rows"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer><div class="footer-inner"><a href="https://tettesthub.in/">tettesthub.in</a> का एक भाग</div></footer>
+
+<script>
+"use strict";
+
+const grades = ["A+", "A", "B+", "B", "C+", "C", "D", "E"];
+// Minimum marks for each grade, as shown in the supplied chart.
+const gradeMinimums = new Map([
+  [20,  [17, 15, 13, 11, 10, 9, 7, 0]],
+  [40,  [34, 30, 26, 22, 20, 18, 13, 0]],
+  [60,  [51, 45, 40, 34, 31, 28, 20, 0]],
+  [70,  [60, 53, 46, 40, 36, 33, 23, 0]],
+  [80,  [68, 60, 53, 45, 41, 37, 27, 0]],
+  [100, [85, 75, 66, 56, 51, 46, 33, 0]],
+  [150, [128, 113, 99, 84, 77, 69, 50, 0]],
+  [200, [170, 150, 132, 112, 102, 92, 66, 0]],
+  [240, [204, 180, 158, 134, 122, 110, 79, 0]],
+  [360, [306, 270, 238, 202, 184, 166, 119, 0]],
+  [400, [340, 300, 264, 224, 204, 184, 132, 0]],
+  [600, [511, 450, 396, 336, 306, 276, 198, 0]]
+]);
+
+const form = document.getElementById("calculator");
+const totalOptions = form.elements.namedItem("total");
+const marksField = document.getElementById("marks");
+const error = document.getElementById("error");
+const grade = document.getElementById("grade");
+const percentage = document.getElementById("percentage");
+const range = document.getElementById("range");
+const chart = document.getElementById("chart-rows");
+const rows = new Map();
+const formatPercent = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 2 });
+
+for (const [total, minimums] of gradeMinimums) {
+  const row = chart.insertRow();
+  const heading = document.createElement("th");
+  heading.scope = "row";
+  heading.textContent = total;
+  row.append(heading);
+  minimums.forEach((minimum, index) => {
+    const maximum = index === 0 ? total : minimums[index - 1] - 1;
+    row.insertCell().textContent = minimum === maximum ? String(minimum) : `${minimum}–${maximum}`;
+  });
+  rows.set(total, row);
+}
+
+function calculate(requireMarks = false) {
+  const total = Number(totalOptions.value);
+  const value = marksField.value.trim().replace(/[०-९]/g, digit => digit.charCodeAt(0) - 0x0966);
+  const marks = Number(value);
+  const row = rows.get(total);
+  const previousRow = chart.querySelector(".selected");
+  const previousCell = chart.querySelector(".match");
+  previousRow?.classList.remove("selected");
+  previousCell?.classList.remove("match");
+  row.classList.add("selected");
+
+  marksField.placeholder = `0 से ${total}`;
+  let message = "";
+  if (!value) {
+    if (requireMarks) message = "प्राप्तांक दर्ज करें।";
+  } else if (!/^\d+$/.test(value) || marks > total) {
+    message = `0 से ${total} तक के पूर्णांक दर्ज करें।`;
+  }
+  error.textContent = message;
+  marksField.setAttribute("aria-invalid", String(Boolean(message)));
+
+  if (!value || message) {
+    grade.textContent = "—";
+    percentage.textContent = "—%";
+    range.textContent = "ग्रेड देखने के लिए प्राप्तांक डालें।";
+    return;
+  }
+
+  const index = gradeMinimums.get(total).findIndex(minimum => marks >= minimum);
+  const cell = row.cells[index + 1];
+  cell.classList.add("match");
+  grade.textContent = grades[index];
+  percentage.textContent = `${formatPercent.format((marks / total) * 100)}%`;
+  range.textContent = `${marks} / ${total} अंक · ग्रेड सीमा ${cell.textContent}`;
+}
+
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  calculate(true);
+  if (marksField.getAttribute("aria-invalid") === "true") marksField.focus();
+});
+form.addEventListener("input", () => calculate());
+form.addEventListener("reset", () => {
+  requestAnimationFrame(() => {
+    calculate();
+    marksField.focus();
+  });
+});
+
+calculate();
+</script>
+</body>
+</html>
