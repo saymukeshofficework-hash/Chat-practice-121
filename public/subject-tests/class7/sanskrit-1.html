@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>संस्कृत टेस्ट 1</title>
+<meta name="claude:search" content="Class 7 संस्कृत टेस्ट 1: संस्कृत • पाठ 8 हितं मनोहारि च दुर्लभं वचः. Multiple-choice practice test; wrong answers show the correct answer and the reason. Score and review at the end.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--hue:#8a2b5a;--bg:light-dark(#f3f1ec,#14171c);--card:light-dark(#fff,#1e232b);--ink:light-dark(#1b1f24,#eef0f3);--mut:light-dark(#5d646e,#a3abb6);--line:light-dark(#dcd8cf,#333a45);--ok:#16794a;--okb:light-dark(#e3f5ea,#123a26);--bad:#c43c2c;--badb:light-dark(#fdeae6,#45201b);--acc:#ff8a3d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Mukta',system-ui,'Noto Sans Devanagari',sans-serif;overflow-x:clip}
+header{background:var(--hue);color:#fff;padding:22px 16px 18px}
+header div,main{max-width:720px;margin:0 auto}
+h1{font-size:clamp(28px,6vw,40px);line-height:1.1;margin:0 0 4px;font-weight:800}
+header p{margin:0;opacity:.85}
+main{padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:4px 0 14px}.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.qn{color:var(--mut);font-weight:600;font-size:15px}
+.qt{font-size:20px;font-weight:600;margin:6px 0 16px}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:start;font:inherit;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 10px;cursor:pointer;min-height:52px}
+.opt b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--bg);font-size:15px}
+.opt:hover:not(:disabled){border-color:var(--hue)}.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okb)}.opt.ok b{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--badb)}.opt.bad b{background:var(--bad);color:#fff}
+.fb{border-radius:12px;padding:14px;margin-top:6px}.fb.ok{background:var(--okb);border-inline-start:5px solid var(--ok)}.fb.bad{background:var(--badb);border-inline-start:5px solid var(--bad)}
+.fb h3{margin:0 0 4px;font-size:18px}.fb p{margin:4px 0}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:16px}
+button.btn{font:inherit;font-weight:800;border:0;border-radius:12px;padding:12px 22px;min-height:48px;background:var(--hue);color:#fff;cursor:pointer}
+button.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px;margin-top:16px}
+.pal button{font:inherit;font-size:15px;height:40px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.pal .ok{background:var(--ok);color:#fff;border-color:var(--ok)}.pal .bad{background:var(--bad);color:#fff;border-color:var(--bad)}.pal .cur{outline:3px solid var(--acc)}
+input{font:inherit;font-size:17px;width:100%;padding:12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin:8px 0 16px}
+.big{font-size:56px;font-weight:800;line-height:1;color:var(--hue)}
+:root[data-theme=dark] .big{color:#fff}
+.rv{border-top:1px solid var(--line);padding:12px 0}.rv p{margin:3px 0}.mut{color:var(--mut)}
+@media(prefers-color-scheme:dark){.big{color:#fff}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style></head><body>
+<header><div><h1 id="ttl"></h1><p id="tp"></p></div></header>
+<main id="app"></main>
+<script>
+{
+const D={"title": "संस्कृत टेस्ट 1", "topics": "संस्कृत • पाठ 8 हितं मनोहारि च दुर्लभं वचः", "L": {"font": "Mukta", "name": "अपना नाम लिखो", "start": "टेस्ट शुरू करो", "q": "प्रश्न", "of": "में से", "next": "अगला", "prev": "पिछला", "fin": "टेस्ट पूरा करो", "ok": "सही उत्तर! शाबाश", "bad": "गलत उत्तर", "right": "सही उत्तर", "why": "कारण / हल", "score": "तुम्हारे अंक", "retry": "फिर से करो", "review": "जिन प्रश्नों में गलती हुई – दोबारा पढ़ो", "allok": "सब सही! बहुत बढ़िया।", "note": "हर प्रश्न का एक ही सही उत्तर है। उत्तर चुनते ही पता चलेगा सही है या गलत।", "msg": ["और अभ्यास करो, तुम कर सकते हो!", "अच्छा प्रयास! गलतियाँ दोबारा पढ़ो।", "बहुत अच्छा!", "शानदार!"], "skipped": "छोड़ा गया", "you": "तुम्हारा उत्तर"}, "qs": [{"q": "“माता भूमिः पुत्रोऽहं ______।” – रिक्त स्थान भरो।", "o": ["पृथिव्याः", "जलस्य", "अग्नेः", "आकाशस्य"], "r": "पूरा वाक्य: माता भूमिः पुत्रोऽहं पृथिव्याः – धरती मेरी माता है, मैं धरती का पुत्र हूँ।"}, {"q": "“न रत्नमन्विष्यति मृग्यते हि तत्।” – इसका अर्थ है:", "o": ["रत्न किसी को नहीं खोजता, लोग रत्न को खोजते हैं", "रत्न सबको खोजता है", "रत्न कहीं नहीं मिलता", "रत्न बेकार है"], "r": "गुणी व्यक्ति रत्न के समान है; लोग स्वयं उसे खोजते हैं।"}, {"q": "आद्यं धर्मसाधनं किम्? (धर्म का पहला साधन क्या है?)", "o": ["शरीरम्", "धनम्", "वचः", "रत्नम्"], "r": "शरीरमाद्यं खलु धर्मसाधनम् – स्वस्थ शरीर ही पहला साधन है।"}, {"q": "“क्षणशः कणशश्चैव विद्यामर्थं च साधयेत्।” – विद्या कैसे प्राप्त करें?", "o": ["क्षणशः (हर क्षण)", "कणशः (कण-कण)", "सुखेन", "कदापि न"], "r": "विद्या हर क्षण से और धन (अर्थ) कण-कण से जोड़ना चाहिए।"}, {"q": "धन (अर्थ) कैसे जोड़ना चाहिए?", "o": ["कणशः (कण-कण करके)", "क्षणशः", "एकवारम्", "चौर्येण"], "r": "कणशः = कण-कण करके, थोड़ा-थोड़ा।"}, {"q": "“सुखार्थिनः कुतो विद्या” – सुखार्थी का अर्थ है:", "o": ["आराम चाहने वाला", "विद्या चाहने वाला", "धन चाहने वाला", "गुणी व्यक्ति"], "r": "आराम चाहने वाले को विद्या नहीं मिलती।"}, {"q": "गुणिषु पूजास्थानं किम्?", "o": ["गुणाः", "लिङ्गम्", "वयः", "धनम्"], "r": "गुणाः पूजास्थानं गुणिषु न च लिङ्गं न च वयः – गुणवानों में गुण पूजे जाते हैं, लिंग या आयु नहीं।"}, {"q": "‘वयः’ शब्द का अर्थ है:", "o": ["आयु", "पक्षी", "वचन", "धन"], "r": "वयः = आयु (age)।"}, {"q": "कीदृशं वचः मा ब्रूहि?", "o": ["दीनम्", "हितम्", "मधुरम्", "सत्यम्"], "r": "मा ब्रूहि दीनं वचः – दीनता (गिड़गिड़ाने) वाली बात मत बोलो।"}, {"q": "कः विद्वान् अस्ति?", "o": ["यः क्रियावान् पुरुषः", "यः सुखार्थी", "यः धनवान्", "यः वृद्धः"], "r": "यस्तु क्रियावान् पुरुषः स विद्वान् – ज्ञान को काम में लाने वाला ही विद्वान है।"}, {"q": "श्रेष्ठम् आभूषणं किम्?", "o": ["शीलम्", "स्वर्णम्", "रत्नम्", "वस्त्रम्"], "r": "शीलं परं भूषणम् – अच्छा चरित्र सबसे बड़ा गहना है।"}, {"q": "कीदृशं वचः दुर्लभम्?", "o": ["हितं मनोहारि च", "दीनम्", "कठोरम्", "असत्यम्"], "r": "हितं मनोहारि च दुर्लभं वचः – हितकारी और मनोहर वचन दुर्लभ है।"}, {"q": "‘दुर्लभम्’ का अर्थ है:", "o": ["कठिनाई से मिलने वाला", "आसानी से मिलने वाला", "सुंदर", "भारी"], "r": "दुर् + लभम् = जो मुश्किल से मिले (rare)।"}, {"q": "‘भूषणम्’ का अर्थ है:", "o": ["गहना", "भोजन", "भूमि", "भय"], "r": "भूषणम् = आभूषण, गहना।"}, {"q": "‘मनोहारि’ का अर्थ है:", "o": ["मन को भाने वाला", "मन को दुख देने वाला", "भूलने वाला", "हारने वाला"], "r": "मन + हारि = मन को हरने (मोहने) वाला।"}, {"q": "“किं रत्नम् अन्विष्यति?” – सही उत्तर (आम्/न):", "o": ["न", "आम्", "कदाचित्", "सर्वदा"], "r": "रत्न किसी को नहीं खोजता, इसलिए उत्तर ‘न’।"}, {"q": "रेखांकित पद पर प्रश्न: “‘शीलं’ परं भूषणम्।”", "o": ["किं परं भूषणम्?", "कः परं भूषणम्?", "का परं भूषणम्?", "कुत्र परं भूषणम्?"], "r": "‘शीलम्’ नपुंसकलिंग है, इसलिए प्रश्नवाचक ‘किम्’।"}, {"q": "रेखांकित पद पर प्रश्न: “मनुष्यः ‘पृथिव्याः’ सन्तानः अस्ति।”", "o": ["कस्याः", "कस्य", "कुत्र", "कदा"], "r": "‘पृथिव्याः’ स्त्रीलिंग षष्ठी है, इसलिए ‘कस्याः’।"}, {"q": "“रत्नं + अन्विष्यति” लिखेंगे:", "o": ["रत्नम् अन्विष्यति", "रत्नं अन्विष्यति", "रत्न अन्विष्यति", "रत्नः अन्विष्यति"], "r": "अगला शब्द स्वर (अ) से शुरू हो तो अनुस्वार ं → म् बनता है।"}, {"q": "“पाठं पठामः” में अनुस्वार:", "o": ["ं ही रहेगा", "म् बनेगा", "हट जाएगा", "न् बनेगा"], "r": "अगला अक्षर व्यंजन (प) है, इसलिए अनुस्वार ं ही रहता है।"}]}, L=D.L, app=document.getElementById('app'), K='ABCD';
+document.getElementById('ttl').textContent=D.title;document.getElementById('tp').textContent=D.topics;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let name='',cur=0,qs=[],ans=[];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function setup(){qs=D.qs.map(q=>{const o=shuf(q.o.map((t,i)=>({t,ok:i===0})));return{q:q.q,r:q.r,o,c:o.findIndex(x=>x.ok)}});ans=qs.map(()=>null);cur=0}
+function home(){app.innerHTML=`<div class="card"><p>${esc(L.note)}</p><p class="mut">${D.qs.length} ${L.q}</p><label for="nm"><b>${esc(L.name)}</b></label><input id="nm" value="${esc(name)}" autocomplete="off"><button class="btn" id="go">${esc(L.start)}</button></div>`;
+ document.getElementById('go').onclick=()=>{name=document.getElementById('nm').value.trim();setup();show()}}
+function show(){const q=qs[cur],a=ans[cur],done=a!==null,n=qs.length;
+ let h=`<div class="card"><div class="qn">${L.q} ${cur+1} ${esc(L.of)} ${n}</div><div class="bar"><i style="width:${ans.filter(x=>x!==null).length/n*100}%"></i></div><div class="qt">${esc(q.q)}</div>`;
+ h+=q.o.map((o,i)=>{let c='';if(done){if(i===q.c)c='ok';else if(i===a)c='bad'}return`<button class="opt ${c}" data-i="${i}" ${done?'disabled':''}><b>${K[i]}</b><span>${esc(o.t)}</span></button>`}).join('');
+ if(done){const ok=a===q.c;h+=ok?`<div class="fb ok"><h3>✓ ${esc(L.ok)}</h3><p>${esc(q.r)}</p></div>`:`<div class="fb bad"><h3>✗ ${esc(L.bad)}</h3><p><b>${esc(L.right)}:</b> ${K[q.c]}. ${esc(q.o[q.c].t)}</p><p><b>${esc(L.why)}:</b> ${esc(q.r)}</p></div>`}
+ h+=`<div class="nav"><button class="btn ghost" id="pv" ${cur?'':'disabled'}>${esc(L.prev)}</button>${cur<n-1?`<button class="btn" id="nx">${esc(L.next)}</button>`:`<button class="btn" id="fin">${esc(L.fin)}</button>`}</div>`;
+ h+=`<div class="pal">${qs.map((x,i)=>`<button data-j="${i}" class="${ans[i]===null?'':ans[i]===x.c?'ok':'bad'} ${i===cur?'cur':''}">${i+1}</button>`).join('')}</div></div>`;
+ app.innerHTML=h;
+ app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ans[cur]=+b.dataset.i;show()});
+ app.querySelectorAll('.pal button').forEach(b=>b.onclick=()=>{cur=+b.dataset.j;show()});
+ const pv=document.getElementById('pv');if(pv)pv.onclick=()=>{cur--;show()};
+ const nx=document.getElementById('nx');if(nx)nx.onclick=()=>{cur++;show()};
+ const fn=document.getElementById('fin');if(fn)fn.onclick=result;
+ window.scrollTo(0,0)}
+function result(){const n=qs.length,s=qs.filter((q,i)=>ans[i]===q.c).length,p=s/n,m=L.msg[p>=.9?3:p>=.75?2:p>=.5?1:0];
+ const wrong=qs.map((q,i)=>({q,i,a:ans[i]})).filter(x=>x.a!==x.q.c);
+ app.innerHTML=`<div class="card"><p class="mut">${esc(name)}</p><p><b>${esc(L.score)}</b></p><div class="big">${s} / ${n}</div><p>${Math.round(p*100)}% · ${esc(m)}</p>
+ <h3>${wrong.length?esc(L.review):esc(L.allok)}</h3>${wrong.map(x=>`<div class="rv"><p><b>${x.i+1}. ${esc(x.q.q)}</b></p><p style="color:var(--bad)">${esc(L.you)}: ${x.a===null?esc(L.skipped):esc(x.q.o[x.a].t)}</p><p style="color:var(--ok)">${esc(L.right)}: ${esc(x.q.o[x.q.c].t)}</p><p class="mut">${esc(L.why)}: ${esc(x.q.r)}</p></div>`).join('')}
+ <div class="nav"><button class="btn" id="re">${esc(L.retry)}</button></div></div>`;
+ document.getElementById('re').onclick=()=>{setup();show()};window.scrollTo(0,0)}
+home();
+}
+</script></body></html>
