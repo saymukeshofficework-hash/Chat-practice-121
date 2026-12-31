@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MP SET English अभ्यास</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#eef2f8;--card:#fff;--ink:#14213a;--muted:#5d6b84;--blue:#1f4e99;--maroon:#8b1e3f;--ok:#1f7a45;--okbg:#e4f4ea;--no:#b3261e;--nobg:#fbe9e7;--line:#cfd9ea}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans Devanagari",sans-serif;line-height:1.6;
+ padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:1.4rem;margin:8px 0;color:var(--blue);line-height:1.4}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.muted{color:var(--muted);font-size:.9rem}
+button{font:inherit;cursor:pointer}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:14px;margin-top:12px;background:var(--blue);color:#fff;font-weight:700;font-size:1.05rem}
+.btn.ghost{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}
+.top{display:flex;justify-content:space-between;gap:12px;font-size:.9rem;color:var(--muted)}
+.q{font-size:1.12rem;font-weight:700;margin:10px 0 4px;white-space:pre-line}
+.opt{display:flex;gap:10px;width:100%;text-align:left;background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:13px 12px;margin-top:10px}
+.opt b{color:var(--blue)}
+.opt:disabled{cursor:default;opacity:1;color:var(--ink)}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.no{background:var(--nobg);border-color:var(--no)}
+.fb{font-weight:700;margin-top:12px}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.note{margin-top:10px;padding:10px 12px;border-left:4px solid var(--maroon);background:#f7eef1;font-size:.95rem}
+.score{font-size:2.6rem;font-weight:800;color:var(--maroon);text-align:center;margin:6px 0}
+#viewer{position:fixed;inset:0;background:#fffdf7;z-index:10;display:flex;flex-direction:column;
+ padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#viewer[hidden]{display:none}
+.bar{display:flex;align-items:center;gap:12px;padding:8px 12px;background:var(--blue);color:#fff}
+.bar .t{flex:1;font-weight:700}
+#secs{font-size:1.5rem;font-weight:800;color:#ffd966;min-width:2ch;text-align:right;font-variant-numeric:tabular-nums}
+#close{width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--maroon);font-size:1.4rem;font-weight:800;line-height:1}
+.track{height:5px;background:#dbe3f1}
+#fill{height:100%;width:100%;background:var(--maroon);transform-origin:left}
+#scroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:18px 16px}
+#sheet{max-width:640px;margin:0 auto;font-family:Georgia,"Times New Roman",serif;font-size:1.2rem;line-height:1.75}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div id="viewer" hidden role="dialog" aria-label="पढ़ने का पन्ना">
+  <div class="bar"><span class="t" id="vtitle"></span><span id="secs"></span><button id="close" type="button" aria-label="पन्ना हटाएँ">✕</button></div>
+  <div class="track"><div id="fill"></div></div>
+  <div id="scroll"><div id="sheet" lang="en"></div></div>
+</div>
+<script src="set1.js"></script>
+<!--bank-->
+<script src="u01.js"></script>
+<script src="u02.js"></script>
+<script src="u03.js"></script>
+<script src="u04.js"></script>
+<script src="u05.js"></script>
+<script src="u06.js"></script>
+<script src="u07.js"></script>
+<script src="u08.js"></script>
+<script>
+(function(){
+var SECONDS=60, L=['A','B','C','D'], KEY='mpset-en-v1';
+var app=document.getElementById('app'), viewer=document.getElementById('viewer'), sheet=document.getElementById('sheet'),
+    secs=document.getElementById('secs'), fill=document.getElementById('fill'), scroller=document.getElementById('scroll');
+var state={id:null,i:0,ans:[],open:false}, saved={}, timer=null, onClose=null;
+try{saved=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){saved={}}
+function save(){if(!state.id)return;saved[state.id]={i:state.i,ans:state.ans};try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function btn(text,fn,cls){var b=el('button','btn'+(cls?' '+cls:''),text);b.type='button';b.onclick=fn;return b}
+var NUM=['I','II','III','IV','V','VI','VII','VIII','IX','X'], PER=50, ALL={};
+window.SETS.forEach(function(s){ALL[s.id]=s});
+var UNITS=(window.UNITS||[]).slice().sort(function(a,b){return a.n-b.n});
+UNITS.forEach(function(u){
+  u.sets=[];
+  for(var i=0;i<u.questions.length;i+=PER){
+    var s={id:u.id+'-'+(u.sets.length+1),unit:u,questions:u.questions.slice(i,i+PER),from:i+1};
+    u.sets.push(s);ALL[s.id]=s;
+  }
+});
+function set(){return ALL[state.id]}
+function src(q){var u=set().unit;return u?'Unit '+NUM[u.n-1]+' · '+u.title+' · अभ्यास प्रश्न':'MP SET 2025 · पेपर का प्रश्न '+q.n}
+function cur(){return set().questions}
+function right(q,k){return q.a.indexOf(k)>=0}
+function score(){return cur().reduce(function(s,q,k){return s+(right(q,state.ans[k])?1:0)},0)}
+function answers(q){return q.a.map(function(k){return '('+L[k]+') '+q.o[k]}).join(' या ')}
+
+function showPage(q,timed,done){
+  var no=cur().indexOf(q)+1;
+  clearInterval(timer);onClose=done;
+  sheet.textContent=q.page;
+  document.getElementById('vtitle').textContent='प्रश्न '+no+' का पन्ना'+(timed?' · उत्तर इसी में है':'');
+  secs.textContent=timed?SECONDS:'';fill.style.transform='scaleX(1)';fill.parentNode.style.visibility=timed?'visible':'hidden';
+  viewer.hidden=false;document.body.style.overflow='hidden';scroller.scrollTop=0;
+  if(!timed)return;
+  var end=Date.now()+SECONDS*1000;
+  timer=setInterval(function(){
+    var left=Math.max(0,end-Date.now());
+    secs.textContent=Math.ceil(left/1000);fill.style.transform='scaleX('+left/(SECONDS*1000)+')';
+    if(!left)closePage();
+  },100);
+}
+function closePage(){
+  if(viewer.hidden)return;
+  clearInterval(timer);viewer.hidden=true;document.body.style.overflow='';
+  var f=onClose;onClose=null;if(f)f();
+}
+document.getElementById('close').onclick=closePage;
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closePage()});
+
+function setButtons(c,id,label){
+  var p=saved[id];
+  if(p&&(p.i>0||p.ans[0]!=null)){
+    var done=p.ans.filter(function(x){return x!=null}).length;
+    c.append(btn(label+' · आगे बढ़ें ('+done+' हो गए)',function(){state={id:id,i:p.i,ans:p.ans.slice(),open:true};if(state.ans[state.i]!=null)question();else next()}));
+    c.append(btn(label+' · शुरू से करें',function(){start(id)},'ghost'));
+  } else c.append(btn(label,function(){start(id)}));
+}
+function clear(){state={id:null,i:0,ans:[],open:false};app.replaceChildren();scrollTo(0,0)}
+function home(){
+  clear();
+  app.append(el('h1',null,'MP SET English अभ्यास'));
+  var c=el('div','card');
+  c.append(el('p',null,'हर प्रश्न से पहले एक छोटा पन्ना 1 मिनट दिखेगा। उत्तर उसी पन्ने के बीच में छिपा है। जल्दी पढ़ लें तो ✕ दबाकर पन्ना हटा दें।'));
+  c.append(el('p','muted','पहले 100 प्रश्न MP SET 2025 के अंग्रेज़ी पेपर (Set A) से हैं और उत्तर आयोग की final कुंजी से। उनके पन्ने अभ्यास के लिए AI से लिखे गए हैं।'));
+  setButtons(c,'pyq2025','MP SET 2025 के 100 प्रश्न');
+  app.append(c);
+  if(UNITS.length){
+    var total=UNITS.reduce(function(t,u){return t+u.questions.length},0);
+    var b=el('div','card');
+    b.append(el('h1',null,'प्रश्न बैंक ('+total+' प्रश्न)'));
+    b.append(el('p','muted','ये प्रश्न और पन्ने AI से MP SET के pattern पर बनाए गए हैं। हर उत्तर की जाँच नहीं हुई है, शक हो तो किताब से मिलाएँ।'));
+    UNITS.forEach(function(u){b.append(btn('Unit '+NUM[u.n-1]+' · '+u.title+' ('+u.questions.length+')',function(){unit(u)},'ghost'))});
+    app.append(b);
+  }
+}
+function unit(u){
+  clear();
+  app.append(el('h1',null,'Unit '+NUM[u.n-1]+' · '+u.title));
+  var c=el('div','card');
+  c.append(el('p','muted','एक सेट में '+PER+' प्रश्न हैं।'));
+  u.sets.forEach(function(s,k){setButtons(c,s.id,'सेट '+(k+1)+' (प्रश्न '+s.from+'–'+(s.from+s.questions.length-1)+')')});
+  c.append(btn('शुरू के पन्ने पर जाएँ',home,'ghost'));
+  app.append(c);
+}
+function start(id){state={id:id,i:0,ans:[],open:true};save();next()}
+// every question opens with its page
+function next(){
+  save();app.replaceChildren();scrollTo(0,0);
+  showPage(cur()[state.i],true,question);
+}
+function question(){
+  var qs=cur(), q=qs[state.i], done=state.ans[state.i]!=null;
+  app.replaceChildren();scrollTo(0,0);
+  var top=el('div','top');
+  top.append(el('span',null,'प्रश्न '+(state.i+1)+' / '+qs.length),el('span',null,'सही: '+score()));
+  var c=el('div','card'), qt=el('div','q',q.q);qt.lang='en';
+  c.append(el('div','muted',src(q)),qt);
+  q.o.forEach(function(t,k){
+    var b=el('button','opt'), tx=el('span',null,t);b.type='button';tx.lang='en';b.append(el('b',null,'('+L[k]+')'),tx);
+    b.onclick=function(){state.ans[state.i]=k;save();question()};
+    if(done){b.disabled=true;
+      if(right(q,k)){b.classList.add('ok');b.append(el('span',null,' ✓'))}
+      else if(k===state.ans[state.i]){b.classList.add('no');b.append(el('span',null,' ✗'))}}
+    c.append(b)});
+  app.append(top,c);
+  if(done){
+    var ok=right(q,state.ans[state.i]);
+    var f=el('div','fb '+(ok?'ok':'no'),ok?'सही उत्तर!':'गलत। सही उत्तर: '+answers(q));
+    f.setAttribute('role','status');c.append(f);
+    if(q.note)c.append(el('div','note',q.note));
+    var last=state.i===qs.length-1;
+    c.append(btn(last?'परिणाम देखें':'अगला प्रश्न',function(){if(last)result();else{state.i++;next()}}));
+    c.append(btn('पन्ना फिर देखें',function(){showPage(q,false,null)},'ghost'));
+    f.scrollIntoView({block:'center'});
+  }
+  c.append(btn('रुकें, शुरू के पन्ने पर जाएँ',home,'ghost'));
+}
+function result(){
+  var qs=cur(), id=state.id;app.replaceChildren();scrollTo(0,0);
+  var c=el('div','card');
+  c.append(el('h1',null,'आपका परिणाम'),el('div','score',score()+' / '+qs.length));
+  var wrong=qs.filter(function(q,k){return !right(q,state.ans[k])});
+  c.append(el('p',null,wrong.length?'इन '+wrong.length+' प्रश्नों को दोहराएँ:':'सभी उत्तर सही हैं।'));
+  c.append(btn('यही सेट फिर से करें',function(){start(id)}),btn('शुरू के पन्ने पर जाएँ',home,'ghost'));
+  app.append(c);
+  wrong.forEach(function(q){
+    var w=el('div','card'), qt=el('div','q',q.q);qt.lang='en';
+    w.append(qt,el('div','fb ok','उत्तर: '+answers(q)),btn('पन्ना देखें',function(){showPage(q,false,null)},'ghost'));
+    app.append(w)});
+}
+
+// keep progress when the page is updated while open
+var hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(function(){return {id:state.id,i:state.i,ans:state.ans,open:state.open}});
+function boot(d){
+  if(d&&d.open&&ALL[d.id]){state={id:d.id,i:d.i,ans:d.ans||[],open:true};if(state.ans[state.i]!=null)question();else next()}
+  else home();
+}
+if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data);
+})();
+</script>
+</body>
+</html>
