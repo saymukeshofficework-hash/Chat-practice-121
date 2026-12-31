@@ -39,6 +39,11 @@ button{font:inherit;cursor:pointer}
 #fill{height:100%;width:100%;background:var(--maroon);transform-origin:left}
 #scroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:18px 16px}
 #sheet{max-width:640px;margin:0 auto;font-family:Georgia,"Times New Roman",serif;font-size:1.2rem;line-height:1.75}
+.nav{display:flex;gap:10px;background:var(--bg);padding:8px 0 10px;position:sticky;bottom:0}
+.nav .btn{margin-top:0;flex:1}
+.nav .btn:disabled{opacity:.4;cursor:default}
+#vnav{position:static;padding:10px 12px;border-top:1px solid var(--line);background:#fffdf7}
+#vnav[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -47,6 +52,7 @@ button{font:inherit;cursor:pointer}
   <div class="bar"><span class="t" id="vtitle"></span><span id="secs"></span><button id="close" type="button" aria-label="पन्ना हटाएँ">✕</button></div>
   <div class="track"><div id="fill"></div></div>
   <div id="scroll"><div id="sheet" lang="en"></div></div>
+  <div class="nav" id="vnav"></div>
 </div>
 <script src="set1.js"></script>
 <!--bank-->
@@ -62,7 +68,7 @@ button{font:inherit;cursor:pointer}
 <script src="u10.js"></script>
 <script>
 (function(){
-var SECONDS=60, L=['A','B','C','D'], KEY='mpset-en-v1';
+var SECONDS=120, L=['A','B','C','D'], KEY='mpset-en-v1';
 var app=document.getElementById('app'), viewer=document.getElementById('viewer'), sheet=document.getElementById('sheet'),
     secs=document.getElementById('secs'), fill=document.getElementById('fill'), scroller=document.getElementById('scroll');
 var state={id:null,i:0,ans:[],open:false}, saved={}, timer=null, onClose=null;
@@ -93,6 +99,7 @@ function showPage(q,timed,done){
   sheet.textContent=q.page;
   document.getElementById('vtitle').textContent='प्रश्न '+no+' का पन्ना'+(timed?' · उत्तर इसी में है':'');
   secs.textContent=timed?SECONDS:'';fill.style.transform='scaleX(1)';fill.parentNode.style.visibility=timed?'visible':'hidden';
+  var vn=document.getElementById('vnav');vn.hidden=!timed;if(timed)vn.replaceChildren.apply(vn,navButtons());
   viewer.hidden=false;document.body.style.overflow='hidden';scroller.scrollTop=0;
   if(!timed)return;
   var end=Date.now()+SECONDS*1000;
@@ -110,6 +117,17 @@ function closePage(){
 document.getElementById('close').onclick=closePage;
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closePage()});
 
+function go(i){
+  clearInterval(timer);onClose=null;viewer.hidden=true;document.body.style.overflow='';
+  state.i=i;
+  if(state.ans[i]!=null){save();question()}else next();
+}
+function navButtons(){
+  var last=state.i===cur().length-1;
+  var prev=btn('← पिछला प्रश्न',function(){go(state.i-1)},'ghost');prev.disabled=state.i===0;
+  var fwd=btn(last?'परिणाम देखें':'अगला प्रश्न →',function(){if(last){clearInterval(timer);onClose=null;viewer.hidden=true;document.body.style.overflow='';result()}else go(state.i+1)});
+  return [prev,fwd];
+}
 function setButtons(c,id,label){
   var p=saved[id];
   if(p&&(p.i>0||p.ans[0]!=null)){
@@ -123,7 +141,7 @@ function home(){
   clear();
   app.append(el('h1',null,'MP SET English अभ्यास'));
   var c=el('div','card');
-  c.append(el('p',null,'हर प्रश्न से पहले एक छोटा पन्ना 1 मिनट दिखेगा। उत्तर उसी पन्ने के बीच में छिपा है। जल्दी पढ़ लें तो ✕ दबाकर पन्ना हटा दें।'));
+  c.append(el('p',null,'हर प्रश्न से पहले एक छोटा पन्ना 2 मिनट दिखेगा। उत्तर उसी पन्ने के बीच में छिपा है। जल्दी पढ़ लें तो ✕ दबाकर पन्ना हटा दें।'));
   c.append(el('p','muted','पहले 100 प्रश्न MP SET 2025 के अंग्रेज़ी पेपर (Set A) से हैं और उत्तर आयोग की final कुंजी से। उनके पन्ने अभ्यास के लिए AI से लिखे गए हैं।'));
   setButtons(c,'pyq2025','MP SET 2025 के 100 प्रश्न');
   app.append(c);
@@ -171,12 +189,11 @@ function question(){
     var f=el('div','fb '+(ok?'ok':'no'),ok?'सही उत्तर!':'गलत। सही उत्तर: '+answers(q));
     f.setAttribute('role','status');c.append(f);
     if(q.note)c.append(el('div','note',q.note));
-    var last=state.i===qs.length-1;
-    c.append(btn(last?'परिणाम देखें':'अगला प्रश्न',function(){if(last)result();else{state.i++;next()}}));
     c.append(btn('पन्ना फिर देखें',function(){showPage(q,false,null)},'ghost'));
     f.scrollIntoView({block:'center'});
   }
   c.append(btn('रुकें, शुरू के पन्ने पर जाएँ',home,'ghost'));
+  var nav=el('div','nav');nav.append.apply(nav,navButtons());app.append(nav);
 }
 function result(){
   var qs=cur(), id=state.id;app.replaceChildren();scrollTo(0,0);
