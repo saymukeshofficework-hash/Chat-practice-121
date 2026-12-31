@@ -123,10 +123,8 @@ function go(i){
   if(state.ans[i]!=null){save();question()}else next();
 }
 function navButtons(){
-  var last=state.i===cur().length-1;
   var prev=btn('← पिछला प्रश्न',function(){go(state.i-1)},'ghost');prev.disabled=state.i===0;
-  var fwd=btn(last?'परिणाम देखें':'अगला प्रश्न →',function(){if(last){clearInterval(timer);onClose=null;viewer.hidden=true;document.body.style.overflow='';result()}else go(state.i+1)});
-  return [prev,fwd];
+  return [prev];
 }
 function setButtons(c,id,label){
   var p=saved[id];
@@ -189,6 +187,8 @@ function question(){
     var f=el('div','fb '+(ok?'ok':'no'),ok?'सही उत्तर!':'गलत। सही उत्तर: '+answers(q));
     f.setAttribute('role','status');c.append(f);
     if(q.note)c.append(el('div','note',q.note));
+    var last=state.i===qs.length-1;
+    c.append(btn(last?'परिणाम देखें':'अगला प्रश्न',function(){if(last)result();else go(state.i+1)}));
     c.append(btn('पन्ना फिर देखें',function(){showPage(q,false,null)},'ghost'));
     f.scrollIntoView({block:'center'});
   }
