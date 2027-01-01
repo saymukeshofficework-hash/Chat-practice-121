@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training Notes: bolkar Hindi notes banayein | shiksha.buzz</title>
+<meta name="description" content="Training ya class ki baatein record karein aur Hindi mein likhe hue notes payein. Awaaz aapke phone par hi likhi jaati hai.">
+<style>
+:root{--bg:#f6f7f4;--card:#fff;--ink:#17231d;--mute:#5d6b63;--line:#d9ded8;--go:#16683f;--stop:#b3261e;--star:#8a5a00}
+@media(prefers-color-scheme:dark){:root{--bg:#111613;--card:#1a211d;--ink:#e8eee9;--mute:#9dada3;--line:#303a34;--go:#2f8f5c;--stop:#d1453b;--star:#e0a83a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:14px 14px 40px}
+h1{font-size:1.3rem;margin:4px 0}p{margin:6px 0}.m{color:var(--mute);font-size:.88rem}
+button,select,input,textarea{font:inherit;color:inherit;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+button{padding:10px 12px;cursor:pointer}button:disabled{opacity:.45}
+input,select,textarea{width:100%;padding:10px;margin:4px 0}
+#mic{width:100%;padding:18px;font-size:1.15rem;font-weight:700;background:var(--go);color:#fff;border:0}
+#mic.on{background:var(--stop)}
+#star{width:100%;margin-top:8px;color:var(--star);font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.row>*{flex:1}
+#live{background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:10px;min-height:90px;max-height:240px;overflow:auto;white-space:pre-wrap}
+#tail{color:var(--mute)}textarea{min-height:240px;resize:vertical}
+h2{font-size:1rem;margin:16px 0 2px}
+#load{position:fixed;inset:0;z-index:9;background:var(--bg);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px}
+#load[hidden]{display:none}#load progress{width:min(320px,100%);height:14px;accent-color:var(--go)}
+</style>
+</head>
+<body>
+<div id="load">
+<h1>Training Notes</h1>
+<p>Pehle Hindi model load ho raha hai</p>
+<progress id="bar" max="1" value="0"></progress>
+<p id="lmsg" class="m" role="status">Lagbhag 35 MB, pehli baar thoda samay lagega.</p>
+<button id="retry" hidden onclick="location.reload()">Dobara koshish karein</button>
+</div>
+<main>
+<h1>Training Notes</h1>
+<p class="m">Awaaz isi phone/laptop par likhi jaati hai, kahin bheji nahi jaati.</p>
+<input id="title" placeholder="Vishay / trainer ka naam">
+<select id="lang">
+<option value="hi">Hindi (English shabd English mein)</option>
+<option value="hi-Deva">Poora Devanagari</option>
+</select>
+<button id="mic" disabled>Model load ho raha hai…</button>
+<button id="star" disabled>⭐ Ye baat zaroori hai</button>
+<p id="status" class="m" role="status">Pehli baar lagbhag 35 MB download hoga.</p>
+<h2>Abhi suna ja raha hai</h2>
+<div id="live"><span id="done"></span> <span id="tail"></span></div>
+<h2>Mere notes (yahan sudhaar sakte hain)</h2>
+<textarea id="notes" placeholder="Recording ke notes yahan jama honge"></textarea>
+<div class="row"><button id="copy">Copy</button><button id="txt">Notes save</button><button id="wav" disabled>Audio save</button></div>
+<div class="row"><button id="pdf">PDF save</button><button id="clear">Notes clear</button></div>
+<div class="row"><button id="pick" disabled>Audio file se likhwao</button></div>
+<input type="file" id="file" accept="audio/*,video/*,.m4a" hidden>
+<p class="m">Recording ke dauraan screen chalu aur yahi page saamne rakhein. Phone trainer ke jitna paas ho, utna achha.</p>
+<p class="m">Speech model: TinyASR (Apache-2.0), <a href="https://github.com/dkaraush/tinyasr">dkaraush/tinyasr</a>.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id), say=s=>{$("status").textContent=s;if(!$("load").hidden)$("lmsg").textContent=s};
+const fail=s=>{say(s);$("retry").hidden=false};
+const store={get(k){try{return localStorage.getItem(k)||""}catch{return""}},set(k,v){try{localStorage.setItem(k,v)}catch{say("Dhyan dein: notes phone mein save nahi ho pa rahe, Copy kar lein.")}}};
+let pending,worker,rec=null,seg=[],open=[],tail=[],audio=[],segStart=0,rolling=false,fileJob=false,lock=null;
+
+const join=ws=>ws.reduce((s,w)=>s+(s&&!w.join&&!/^\n/.test(w.text)&&!s.endsWith("\n")?" ":"")+w.text,"");
+const notes=$("notes"), title=$("title");
+notes.value=store.get("tn.notes"); title.value=store.get("tn.title");
+{const p=store.get("tn.pending"); if(p){notes.value+=(notes.value?"\n\n":"")+p; store.set("tn.pending",""); store.set("tn.notes",notes.value)}}
+notes.oninput=()=>store.set("tn.notes",notes.value); title.oninput=()=>store.set("tn.title",title.value);
+function add(t){if(!t.trim())return; notes.value+=(notes.value?"\n\n":"")+t.trim(); store.set("tn.notes",notes.value); notes.scrollTop=notes.scrollHeight}
+function show(){
+  $("done").textContent=join(seg.concat(open)); $("tail").textContent=join(tail);
+  store.set("tn.pending",join(seg.concat(open)));
+  $("live").scrollTop=$("live").scrollHeight;
+}
+function flush(){add(join(seg.concat(open,tail))); seg=[];open=[];tail=[]; show()}
+
+let got=0;
+const TOTAL=34497300; // vad + para + model, bytes
+async function cached(url){
+  let c=null; try{c=await caches.open("training-notes-v1"); const hit=await c.match(url); if(hit)return hit}catch{}
+  const r=await fetch(url); if(!r.ok) throw new Error(url+" "+r.status);
+  if(c) c.put(url,r.clone()).catch(()=>{});
+  return r;
+}
+async function unpack(url){
+  const r=await cached(url);
+  const parts=[], rd=r.body.getReader();
+  for(;;){const {done,value}=await rd.read(); if(done)break; parts.push(value); got+=value.length; $("bar").value=got/TOTAL;
+    say("Load ho raha hai: "+(got/1e6).toFixed(1)+" / "+(TOTAL/1e6).toFixed(1)+" MB")}
+  const b=await new Blob(parts).arrayBuffer(), h=new Uint8Array(b,0,2);
+  if(h[0]!==0x1f||h[1]!==0x8b) return b;
+  return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+}
+async function boot(){
+  const get=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+" "+r.status);return r.arrayBuffer()});
+  let wasm=await get("tinyasr-relaxed.wasm").catch(()=>null);
+  if(!wasm||!WebAssembly.validate(wasm)) wasm=await get("tinyasr.wasm");
+  const [vad,para,model]=await Promise.all([unpack("vad.bin"),unpack("para.bin"),unpack("model-hi.bin")]);
+  worker=new Worker("worker.js"); worker.onmessage=onWorker;
+  worker.onerror=e=>fail("Engine error: "+e.message);
+  pending=model; say("Download ho gaya. Engine chalu ho raha hai…");
+  worker.postMessage({type:"init",wasm,vad,para,threads:1},[wasm,vad,para]);
+}
+function idle(){$("mic").disabled=false;$("mic").textContent="● Recording shuru karein";$("mic").classList.remove("on");$("pick").disabled=false;$("lang").disabled=false;$("star").disabled=true;$("wav").disabled=!audio.length;$("clear").disabled=false}
+function onWorker({data:m}){
+  if(m.type==="ready"){worker.postMessage({type:"model",file:"hi",buf:pending},[pending]);pending=null}
+  else if(m.type==="loaded"){$("load").hidden=true;idle();say("Taiyaar hai.")}
+  else if(m.type==="error"){($("load").hidden?say:fail)("Error: "+m.text)}
+  else if(m.type==="events"){
+    for(const e of m.ev){
+      if(e.type==="commit"){seg.push(...e.words);open=[];tail=[]}
+      else if(e.type==="replace"){seg=e.words.slice();open=[];tail=[]}
+      else if(e.type==="partial"){open=e.open;tail=e.tail}
+    }
+    show();
+  }
+  else if(m.type==="stopped"){flush(); if(mark){add(mark);mark=""} if(!rec){idle();say("Ruk gaya. Notes neeche hain.")}}
+  else if(m.type==="progress"){say("Likh raha hoon… "+Math.round(m.done*100)+"%")}
+  else if(m.type==="filedone"){flush();fileJob=false;idle();say("File ho gayi.")}
+}
+const newSegment=()=>{segStart=Date.now();worker.postMessage({type:"start",file:"hi",lang:$("lang").value})};
+
+// clock time in the notes: at the start, and at every full hour while recording
+let hour=0, mark="";
+const clock=()=>"🕐 "+new Date().toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit",hour12:true});
+function onChunk(x){
+  if(!rec) return;
+  const s=new Int16Array(x.length); for(let i=0;i<x.length;i++) s[i]=Math.max(-1,Math.min(1,x[i]))*32767;
+  audio.push(s);
+  worker.postMessage({type:"audio",x},[x.buffer]);
+  if(new Date().getHours()!==hour){hour=new Date().getHours();mark=clock();worker.postMessage({type:"stop"});newSegment()}
+  // a long session is cut into parts at a pause (after 5 minutes, at the latest after 7)
+  const age=(Date.now()-segStart)/1000;
+  if(age>420||(age>300&&!tail.length&&!open.length)){worker.postMessage({type:"stop"});newSegment()}
+  const t=Math.floor(audio.length*audio[0].length/16000);
+  say("Sun raha hoon… "+Math.floor(t/60)+":"+String(t%60).padStart(2,"0"));
+}
+async function wake(){try{lock=await navigator.wakeLock?.request("screen")}catch{}}
+document.addEventListener("visibilitychange",()=>{if(rec&&!document.hidden){wake();rec.ctx.resume()}});
+async function start(){
+  if(audio.length&&!rec&&!confirm2("mic","Pichhli audio save kar li? Dobara dabayein"))return;
+  $("mic").disabled=true;
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:true}});
+    const ctx=new AudioContext();
+    await ctx.audioWorklet.addModule("mic.js");
+    const node=new AudioWorkletNode(ctx,"p"); ctx.createMediaStreamSource(stream).connect(node);
+    await ctx.resume();
+    audio=[]; hour=new Date().getHours(); add(clock()); newSegment(); rec={stream,ctx}; node.port.onmessage=e=>onChunk(e.data);
+    wake();
+    $("mic").disabled=false;$("mic").textContent="■ Rokein";$("mic").classList.add("on");
+    $("star").disabled=false;$("pick").disabled=true;$("lang").disabled=true;$("wav").disabled=true;$("clear").disabled=true;
+    say("Sun raha hoon…");
+  }catch(e){idle();say(e.name==="NotAllowedError"?"Mic nahi mila. Is page ko Safari ya Chrome mein kholein aur mic Allow karein.":"Mic error: "+e.message)}
+}
+function stop(){
+  rec.stream.getTracks().forEach(t=>t.stop()); rec.ctx.close(); rec=null;
+  lock?.release(); $("mic").disabled=true; say("Aakhri line likh raha hoon…");
+  worker.postMessage({type:"stop"});
+}
+// confirm() is blocked in the frame: a second tap within 4 s confirms
+const armed={};
+function confirm2(id,msg){if(Date.now()-(armed[id]||0)<4000){armed[id]=0;return true}armed[id]=Date.now();say(msg);return false}
+$("mic").onclick=()=>rec?stop():start();
+$("star").onclick=()=>{
+  const words=join(seg.concat(open,tail)).trim().split(/\s+/).filter(Boolean).slice(-30).join(" ");
+  const text=words||notes.value.trim().split(/\s+/).slice(-30).join(" ");
+  if(!text){say("Abhi kuch likha nahi gaya.");return}
+  add("⭐ ZAROORI ("+new Date().toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"})+"): "+text);
+  say("⭐ Mark ho gaya.");
+};
+$("clear").onclick=()=>{if(!confirm2("clear","Saare notes mit jayenge. Pakka ho to Notes clear dobara dabayein."))return;notes.value="";store.set("tn.notes","");say("Notes clear ho gaye.")};
+const full=()=>(title.value?title.value+"\n"+new Date().toLocaleDateString("en-IN")+"\n\n":"")+notes.value;
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(full());say("Copy ho gaya.")}catch{notes.select();say("Text select hai, khud Copy karein.")}};
+async function save(name,data){
+  const blob=data instanceof Blob?data:new Blob([data],{type:"text/plain;charset=utf-8"});
+  const file=new File([blob],name,{type:blob.type});
+  if(/iPhone|iPad|Android/.test(navigator.userAgent)&&navigator.canShare?.({files:[file]})){
+    try{await navigator.share({files:[file]});return}catch(e){if(e.name==="AbortError")return}
+  }
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),60000); say(name+" download ho gaya.");
+}
+const stamp=()=>new Date().toISOString().slice(0,10);
+$("txt").onclick=()=>save("training-notes-"+stamp()+".txt",full());
+// PDF: the browser draws the text (so Hindi matras come out right) on A4 pages, each stored as a JPEG
+function makePdf(text){
+  const W=1240,H=1754,M=100,LH=46, cv=document.createElement("canvas"); cv.width=W;cv.height=H;
+  const g=cv.getContext("2d"), font="28px system-ui, sans-serif"; g.font=font;
+  const lines=[];
+  for(const para of text.split("\n")){
+    let line="";
+    for(const word of para.split(" ")){
+      const t=line?line+" "+word:word;
+      if(g.measureText(t).width<=W-2*M){line=t;continue}
+      if(line)lines.push(line); line="";
+      for(const ch of new Intl.Segmenter("hi").segment(word)){
+        if(g.measureText(line+ch.segment).width>W-2*M){lines.push(line);line=""}
+        line+=ch.segment;
+      }
+    }
+    lines.push(line);
+  }
+  const per=Math.floor((H-2*M)/LH), pages=[];
+  for(let i=0;i<lines.length;i+=per){
+    g.fillStyle="#fff";g.fillRect(0,0,W,H);g.fillStyle="#000";g.font=font;g.textBaseline="top";
+    lines.slice(i,i+per).forEach((l,k)=>g.fillText(l,M,M+k*LH));
+    pages.push(Uint8Array.from(atob(cv.toDataURL("image/jpeg",0.85).split(",")[1]),c=>c.charCodeAt(0)));
+  }
+  const out=[],offs=[];let len=0;
+  const put=x=>{const b=typeof x==="string"?new TextEncoder().encode(x):x;out.push(b);len+=b.length};
+  const obj=(n,...parts)=>{offs[n]=len;put(n+" 0 obj\n");parts.forEach(put);put("\nendobj\n")};
+  put("%PDF-1.4\n");
+  obj(1,"<</Type/Catalog/Pages 2 0 R>>");
+  obj(2,"<</Type/Pages/Count "+pages.length+"/Kids["+pages.map((_,i)=>(3+3*i)+" 0 R").join(" ")+"]>>");
+  pages.forEach((j,i)=>{
+    const n=3+3*i, draw="q 595 0 0 842 0 0 cm /I Do Q";
+    obj(n,"<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</I "+(n+2)+" 0 R>>>>/Contents "+(n+1)+" 0 R>>");
+    obj(n+1,"<</Length "+draw.length+">>stream\n"+draw+"\nendstream");
+    obj(n+2,"<</Type/XObject/Subtype/Image/Width "+W+"/Height "+H+"/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length "+j.length+">>stream\n",j,"\nendstream");
+  });
+  const x=len, count=3+3*pages.length;
+  put("xref\n0 "+count+"\n0000000000 65535 f \n");
+  for(let n=1;n<count;n++)put(String(offs[n]).padStart(10,"0")+" 00000 n \n");
+  put("trailer\n<</Size "+count+"/Root 1 0 R>>\nstartxref\n"+x+"\n%%EOF");
+  return new Blob(out,{type:"application/pdf"});
+}
+$("pdf").onclick=()=>{if(!notes.value.trim()){say("Notes khaali hain.");return}save("training-notes-"+stamp()+".pdf",makePdf(full()))};
+// audio in parts of about 10 minutes, one tap each
+let part=0;
+$("wav").onclick=()=>{
+  if(!audio.length)return;
+  const per=Math.ceil(600*16000/audio[0].length), total=Math.ceil(audio.length/per); part=part%total;
+  const ch=audio.slice(part*per,(part+1)*per), n=ch.reduce((a,c)=>a+c.length,0), h=new DataView(new ArrayBuffer(44));
+  const w=(o,t)=>[...t].forEach((c,i)=>h.setUint8(o+i,c.charCodeAt(0)));
+  w(0,"RIFF");h.setUint32(4,36+2*n,true);w(8,"WAVEfmt ");h.setUint32(16,16,true);h.setUint16(20,1,true);h.setUint16(22,1,true);h.setUint32(24,16000,true);h.setUint32(28,32000,true);h.setUint16(32,2,true);h.setUint16(34,16,true);w(36,"data");h.setUint32(40,2*n,true);
+  part++;
+  save("training-audio-"+stamp()+"-"+part+"of"+total+".wav",new Blob([h,...ch],{type:"audio/wav"}));
+};
+$("pick").onclick=()=>$("file").click();
+$("file").onchange=async()=>{
+  const f=$("file").files[0]; if(!f)return; $("file").value="";
+  fileJob=true; $("mic").disabled=true;$("pick").disabled=true;$("clear").disabled=true; say("File khol raha hoon…");
+  try{
+    const ac=new OfflineAudioContext(1,1,16000), d=await ac.decodeAudioData(await f.arrayBuffer());
+    const x=d.getChannelData(0).slice();
+    worker.postMessage({type:"file",file:"hi",x,lang:$("lang").value},[x.buffer]);
+  }catch(e){fileJob=false;idle();say("Ye file nahi khuli: "+e.message)}
+};
+boot().catch(async e=>{try{await caches.delete("training-notes-v1")}catch{} fail("Load nahi hua: "+e.message)});
+</script>
+</body>
+</html>
+
