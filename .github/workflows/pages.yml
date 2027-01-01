@@ -52,6 +52,9 @@ jobs:
             mkdir -p ../out/bulbul-bhatia/$r
             cp dist/index.html ../out/bulbul-bhatia/$r/index.html
           done
+      # Visitor and buyer source tracking on every page (public/js/tth-source.js)
+      - name: Add source tag to pages
+        run: python3 scripts/add-source-tag.py out
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
