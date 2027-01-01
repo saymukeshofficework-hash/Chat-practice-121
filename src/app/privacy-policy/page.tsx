@@ -27,6 +27,8 @@ export default async function PrivacyPage() {
             <li>यह जानकारी Supabase में रखी जाती है और बेची नहीं जाती। TETTESTHUB Android ऐप के अंदर की विज़िट नहीं गिनी जातीं।</li>
             <li>किसी ब्राउज़र में इसे बंद करने के लिए, हर साइट पर एक बार किसी पेज के पते के अंत में <code>?notrack=1</code> जोड़कर खोलें। ब्राउज़र का डेटा साफ़ करने पर याद रखी गई जानकारी और यह बंद करने की सेटिंग, दोनों हट जाती हैं।</li>
           </ul>
+          <h2>Meta Pixel</h2>
+          <p>shiksha.buzz पर Meta Pixel नहीं चलता। tettesthub.in वेबसाइट विज्ञापन के लिए विज़िट और खरीद की कुछ जानकारी Meta (Facebook/Instagram) को भेजती है। पूरी जानकारी <a href="https://tettesthub.in/examhelp/privacy-policy/?utm_source=shiksha.buzz">tettesthub.in की गोपनीयता नीति</a> में है।</p>
           <h2>उपयोग</h2>
           <p>आपके प्रश्नों का उत्तर देने, खरीदी गई सामग्री तक पहुँच देने और सेवा सुधारने के लिए। हम आपकी व्यक्तिगत जानकारी बेचते नहीं हैं।</p>
           <h2>एनालिटिक्स</h2>
@@ -52,6 +54,8 @@ export default async function PrivacyPage() {
             <li>This is stored with Supabase and is not sold. Visits inside the TETTESTHUB Android app are not counted.</li>
             <li>To switch it off in a browser, open any page with <code>?notrack=1</code> at the end of its address, once on each site. Clearing your browser data removes what was remembered, and this off setting too.</li>
           </ul>
+          <h2>Meta Pixel</h2>
+          <p>shiksha.buzz does not use Meta Pixel. The tettesthub.in website does send Meta (Facebook and Instagram) some visit and purchase information for advertising. See the <a href="https://tettesthub.in/examhelp/privacy-policy/?utm_source=shiksha.buzz">tettesthub.in privacy policy</a>.</p>
           <h2>How we use it</h2>
           <p>To answer your questions, give access to purchased content and improve the service. We do not sell your personal information.</p>
           <h2>Analytics</h2>
