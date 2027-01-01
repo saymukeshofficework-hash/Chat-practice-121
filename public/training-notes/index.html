@@ -148,7 +148,7 @@ async function start(){
     await ctx.resume();
     audio=[]; hour=new Date().getHours(); add(clock()); newSegment(); rec={stream,ctx}; node.port.onmessage=e=>onChunk(e.data);
     wake();
-    $("mic").disabled=false;$("mic").textContent="■ Rokein";$("mic").classList.add("on");
+    $("mic").disabled=false;$("mic").textContent="■ Stop taking notes";$("mic").classList.add("on");
     $("star").disabled=false;$("pick").disabled=true;$("lang").disabled=true;$("wav").disabled=true;$("clear").disabled=true;
     say("Sun raha hoon…");
   }catch(e){idle();say(e.name==="NotAllowedError"?"Mic nahi mila. Is page ko Safari ya Chrome mein kholein aur mic Allow karein.":"Mic error: "+e.message)}
