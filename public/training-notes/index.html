@@ -51,7 +51,7 @@ h2{font-size:1rem;margin:16px 0 2px}
 <div class="row"><button id="copy">Copy</button><button id="txt">Notes save</button><button id="wav" disabled>Audio save</button></div>
 <div class="row"><button id="pdf">PDF save</button><button id="clear">Notes clear</button></div>
 <div class="row"><button id="pick" disabled>Audio file se likhwao</button></div>
-<input type="file" id="file" accept="audio/*,video/*,.m4a" hidden>
+<input type="file" id="file" accept="audio/*,video/*,.mp3,.m4a,.aac,.wav,.ogg,.opus,.amr,audio/mpeg" hidden>
 <p class="m">Recording ke dauraan screen chalu aur yahi page saamne rakhein. Phone trainer ke jitna paas ho, utna achha.</p>
 <p class="m">Speech model: TinyASR (Apache-2.0), <a href="https://github.com/dkaraush/tinyasr">dkaraush/tinyasr</a>.</p>
 </main>
@@ -240,10 +240,13 @@ $("wav").onclick=()=>{
 $("pick").onclick=()=>$("file").click();
 $("file").onchange=async()=>{
   const f=$("file").files[0]; if(!f)return; $("file").value="";
-  fileJob=true; $("mic").disabled=true;$("pick").disabled=true;$("clear").disabled=true; say("File khol raha hoon…");
+  fileJob=true; $("status").scrollIntoView({block:"center"}); $("mic").disabled=true;$("pick").disabled=true;$("clear").disabled=true; say("File khol raha hoon…");
   try{
-    const ac=new OfflineAudioContext(1,1,16000), d=await ac.decodeAudioData(await f.arrayBuffer());
-    const x=d.getChannelData(0).slice();
+    const ac=new OfflineAudioContext(1,1,44100), buf=await f.arrayBuffer();
+    const d=await new Promise((ok,no)=>ac.decodeAudioData(buf,ok,e=>no(e||new Error("is format ko browser nahi padh pa raha"))));
+    const off=new OfflineAudioContext(1,Math.ceil(d.duration*16000),16000), src=off.createBufferSource();
+    src.buffer=d; src.connect(off.destination); src.start();
+    const x=(await off.startRendering()).getChannelData(0).slice();
     worker.postMessage({type:"file",file:"hi",x,lang:$("lang").value},[x.buffer]);
   }catch(e){fileJob=false;idle();say("Ye file nahi khuli: "+e.message)}
 };
