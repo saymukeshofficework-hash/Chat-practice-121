@@ -170,7 +170,7 @@ export function BridgeLibrary() {
         <label className="grid gap-1 font-semibold">पासवर्ड<input className="rounded-xl border p-3 font-normal" name="password" type="password" autoComplete="current-password" required /></label>
         <button className="btn-primary justify-self-start" disabled={busy}>{busy?"लॉगिन हो रहा है…":"लॉगिन करें"}</button>
       </form>
-      <a className="underline" href="https://tettesthub.in/login.html">खाता बनाने या पासवर्ड की मदद के लिए TETTESTHUB खोलें</a>
+      <a className="underline" href="https://tettesthub.in/login.html?utm_source=shiksha.buzz">खाता बनाने या पासवर्ड की मदद के लिए TETTESTHUB खोलें</a>
     </>}
     {state==="locked" && <>
       <h2 className="text-xl font-bold">इस खाते पर Bridge Course पास सक्रिय नहीं है</h2>
