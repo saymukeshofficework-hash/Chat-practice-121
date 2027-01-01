@@ -58,6 +58,14 @@ export function Footer({ lang }: { lang: Lang }) {
                   </Link>
                 </li>
               ))}
+              {c === cols[1] && (
+                <li>
+                  {/* /blog/ is a static folder in public/, so a plain link is needed */}
+                  <a href="/blog/" className="text-brand-100/80 hover:text-white">
+                    भर्ती तैयारी Blog
+                  </a>
+                </li>
+              )}
             </ul>
           </div>
         ))}
