@@ -16,7 +16,6 @@ button{padding:10px 12px;cursor:pointer}button:disabled{opacity:.45}
 input,select,textarea{width:100%;padding:10px;margin:4px 0}
 #mic{width:100%;padding:18px;font-size:1.15rem;font-weight:700;background:var(--go);color:#fff;border:0}
 #mic.on{background:var(--stop)}
-#star{width:100%;margin-top:8px;color:var(--star);font-weight:700}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.row>*{flex:1}
 #live{background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:10px;min-height:90px;max-height:240px;overflow:auto;white-space:pre-wrap}
 #tail{color:var(--mute)}textarea{min-height:240px;resize:vertical}
@@ -42,10 +41,7 @@ h2{font-size:1rem;margin:16px 0 2px}
 <option value="hi-Deva">Poora Devanagari</option>
 </select>
 <button id="mic" disabled>Model load ho raha hai…</button>
-<button id="star" disabled>⭐ Ye baat zaroori hai</button>
 <p id="status" class="m" role="status">Pehli baar lagbhag 35 MB download hoga.</p>
-<h2>Abhi suna ja raha hai</h2>
-<div id="live"><span id="done"></span> <span id="tail"></span></div>
 <h2>Mere notes (yahan sudhaar sakte hain)</h2>
 <textarea id="notes" placeholder="Recording ke notes yahan jama honge"></textarea>
 <div class="row"><button id="copy">Copy</button><button id="txt">Notes save</button><button id="wav" disabled>Audio save</button></div>
@@ -65,14 +61,15 @@ const join=ws=>ws.reduce((s,w)=>s+(s&&!w.join&&!/^\n/.test(w.text)&&!s.endsWith(
 const notes=$("notes"), title=$("title");
 notes.value=store.get("tn.notes"); title.value=store.get("tn.title");
 {const p=store.get("tn.pending"); if(p){notes.value+=(notes.value?"\n\n":"")+p; store.set("tn.pending",""); store.set("tn.notes",notes.value)}}
-notes.oninput=()=>store.set("tn.notes",notes.value); title.oninput=()=>store.set("tn.title",title.value);
-function add(t){if(!t.trim())return; notes.value+=(notes.value?"\n\n":"")+t.trim(); store.set("tn.notes",notes.value); notes.scrollTop=notes.scrollHeight}
+let base=notes.value; // notes without the sentence being heard
+notes.oninput=()=>{base=notes.value;store.set("tn.notes",base)}; title.oninput=()=>store.set("tn.title",title.value);
+const joinNotes=(a,b)=>a&&b?a+"\n\n"+b:a||b;
 function show(){
-  $("done").textContent=join(seg.concat(open)); $("tail").textContent=join(tail);
-  store.set("tn.pending",join(seg.concat(open)));
-  $("live").scrollTop=$("live").scrollHeight;
+  notes.value=joinNotes(base,join(seg.concat(open,tail)).trim()); store.set("tn.notes",notes.value);
+  notes.scrollTop=notes.scrollHeight;
 }
-function flush(){add(join(seg.concat(open,tail))); seg=[];open=[];tail=[]; show()}
+function add(t){base=joinNotes(base,t.trim()); show()}
+function flush(){const t=join(seg.concat(open,tail)); seg=[];open=[];tail=[]; add(t)}
 
 let got=0;
 const TOTAL=34497300; // vad + para + model, bytes
@@ -101,7 +98,7 @@ async function boot(){
   pending=model; say("Download ho gaya. Engine chalu ho raha hai…");
   worker.postMessage({type:"init",wasm,vad,para,threads:1},[wasm,vad,para]);
 }
-function idle(){$("mic").disabled=false;$("mic").textContent="● Recording shuru karein";$("mic").classList.remove("on");$("pick").disabled=false;$("lang").disabled=false;$("star").disabled=true;$("wav").disabled=!audio.length;$("clear").disabled=false}
+function idle(){$("mic").disabled=false;$("mic").textContent="● Start taking notes";$("mic").classList.remove("on");$("pick").disabled=false;$("lang").disabled=false;$("wav").disabled=!audio.length;$("clear").disabled=false;notes.readOnly=false}
 function onWorker({data:m}){
   if(m.type==="ready"){worker.postMessage({type:"model",file:"hi",buf:pending},[pending]);pending=null}
   else if(m.type==="loaded"){$("load").hidden=true;idle();say("Taiyaar hai.")}
@@ -149,7 +146,7 @@ async function start(){
     audio=[]; hour=new Date().getHours(); add(clock()); newSegment(); rec={stream,ctx}; node.port.onmessage=e=>onChunk(e.data);
     wake();
     $("mic").disabled=false;$("mic").textContent="■ Stop taking notes";$("mic").classList.add("on");
-    $("star").disabled=false;$("pick").disabled=true;$("lang").disabled=true;$("wav").disabled=true;$("clear").disabled=true;
+    $("pick").disabled=true;$("lang").disabled=true;$("wav").disabled=true;$("clear").disabled=true;notes.readOnly=true;
     say("Sun raha hoon…");
   }catch(e){idle();say(e.name==="NotAllowedError"?"Mic nahi mila. Is page ko Safari ya Chrome mein kholein aur mic Allow karein.":"Mic error: "+e.message)}
 }
@@ -162,14 +159,7 @@ function stop(){
 const armed={};
 function confirm2(id,msg){if(Date.now()-(armed[id]||0)<4000){armed[id]=0;return true}armed[id]=Date.now();say(msg);return false}
 $("mic").onclick=()=>rec?stop():start();
-$("star").onclick=()=>{
-  const words=join(seg.concat(open,tail)).trim().split(/\s+/).filter(Boolean).slice(-30).join(" ");
-  const text=words||notes.value.trim().split(/\s+/).slice(-30).join(" ");
-  if(!text){say("Abhi kuch likha nahi gaya.");return}
-  add("⭐ ZAROORI ("+new Date().toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"})+"): "+text);
-  say("⭐ Mark ho gaya.");
-};
-$("clear").onclick=()=>{if(!confirm2("clear","Saare notes mit jayenge. Pakka ho to Notes clear dobara dabayein."))return;notes.value="";store.set("tn.notes","");say("Notes clear ho gaye.")};
+$("clear").onclick=()=>{if(!confirm2("clear","Saare notes mit jayenge. Pakka ho to Notes clear dobara dabayein."))return;base="";notes.value="";store.set("tn.notes","");say("Notes clear ho gaye.")};
 const full=()=>(title.value?title.value+"\n"+new Date().toLocaleDateString("en-IN")+"\n\n":"")+notes.value;
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText(full());say("Copy ho gaya.")}catch{notes.select();say("Text select hai, khud Copy karein.")}};
 async function save(name,data){
@@ -240,7 +230,7 @@ $("wav").onclick=()=>{
 $("pick").onclick=()=>$("file").click();
 $("file").onchange=async()=>{
   const f=$("file").files[0]; if(!f)return; $("file").value="";
-  fileJob=true; $("status").scrollIntoView({block:"center"}); $("mic").disabled=true;$("pick").disabled=true;$("clear").disabled=true; say("File khol raha hoon…");
+  fileJob=true; $("status").scrollIntoView({block:"center"}); $("mic").disabled=true;$("pick").disabled=true;$("clear").disabled=true; notes.readOnly=true; say("File khol raha hoon…");
   try{
     const ac=new OfflineAudioContext(1,1,44100), buf=await f.arrayBuffer();
     const d=await new Promise((ok,no)=>ac.decodeAudioData(buf,ok,e=>no(e||new Error("is format ko browser nahi padh pa raha"))));
