@@ -28,7 +28,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/terms", priority: 0.2, freq: "yearly" },
     { path: "/refund-policy", priority: 0.2, freq: "yearly" },
   ];
+  const blogPaths = [
+    "/blog/",
+    "/blog/mp-police-driver-mock-test/",
+    "/blog/mp-police-driver-previous-year-paper/",
+    "/blog/mp-police-driver-admit-card/",
+    "/blog/mp-police-driver-bharti/",
+    "/blog/mp-police-constable-driver/",
+    "/blog/mp-police-mock-test-in-hindi/",
+    "/blog/mp-police-constable-admit-card-kab-aayega/",
+    "/blog/mp-high-court-assistant-grade-3-mock-test-free/",
+    "/blog/mppsc-pre-syllabus-in-hindi/",
+    "/blog/mppsc-exam-date-2027/",
+    "/blog/mppsc-pyq/",
+    "/blog/naib-tehsildar-exam-date/",
+    "/blog/mahila-supervisor-syllabus-in-hindi/",
+  ];
   return [
+    ...blogPaths.map((p) => ({ url: `${site.url}${p}`, changeFrequency: "weekly" as const, priority: 0.7 })),
     ...staticPaths.map((p) => ({ url: `${site.url}${p.path}`, changeFrequency: p.freq, priority: p.priority })),
     ...exams.map((e) => ({ url: `${site.url}/exams/${e.slug}`, lastModified: new Date(e.updatedAt), changeFrequency: "daily" as const, priority: 0.8 })),
     ...notes.map((n) => ({ url: `${site.url}/notes/${n.slug}`, lastModified: new Date(n.updatedAt), changeFrequency: "weekly" as const, priority: 0.6 })),
