@@ -6,41 +6,23 @@
 <title>Training Notes: bolkar Hindi notes banayein | shiksha.buzz</title>
 <meta name="description" content="Training ya class ki baatein record karein aur Hindi mein likhe hue notes payein. Awaaz aapke phone par hi likhi jaati hai.">
 <style>
-:root{color-scheme:light;--bg:#fff;--ink:#0d1117;--mute:#525866;--line:#e3e4e8;--blue:#3b5bfd;--soft:#ebf0ff;--stop:#d92d20}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,system-ui,sans-serif}
-main{max-width:640px;margin:auto;padding:14px 18px 120px}
-[hidden]{display:none!important}
-h1{font-size:2.1rem;margin:4px 0 14px;font-weight:700;letter-spacing:-.02em}p{margin:8px 0}.m{color:var(--mute);font-size:.85rem}
-button,select,input,textarea{font:inherit;color:inherit;border:1px solid var(--line);border-radius:12px;background:#fff}
-button{padding:10px 14px;cursor:pointer;min-height:44px}button:disabled{opacity:.45}
-input,select,textarea{width:100%;padding:11px 14px;margin:4px 0}
-.top{display:flex;justify-content:space-between;align-items:center;min-height:44px}.top .right{margin-left:auto}
-.ico{width:44px;padding:0;flex:none;display:grid;place-items:center;font-size:1.2rem}
-.bar{display:flex;gap:10px;align-items:center}
-.chips{display:flex;gap:10px;overflow-x:auto;padding:10px 0}
-.chip{white-space:nowrap;min-height:38px;padding:6px 14px;border:0;background:#f1f2f4;border-radius:9px;flex:none}
-.chip.add{background:var(--soft);color:var(--blue)}.chip.sel{background:#525866;color:#fff}
-.card{position:relative;display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:18px;padding:14px;margin:12px 0;cursor:pointer}
-.dot{width:58px;height:58px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--soft);font-size:1.5rem}
-.dot.file{background:#fff3e8}
-.info{flex:1;min-width:0}.info b{display:block;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.info span{color:var(--mute);font-size:.88rem}
-.more{border:0;flex:none;width:36px;padding:0;font-size:1.4rem;color:var(--mute)}
-.new{position:absolute;top:-11px;right:28px;background:#c4d4ff;color:#14255e;border-radius:20px;font-size:.72rem;font-weight:600;padding:2px 12px}
-.primary{background:var(--blue);color:#fff;border:0;font-weight:600}
-#addNote{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);padding:16px 30px;border-radius:14px;font-size:1.05rem;box-shadow:0 8px 24px #3b5bfd44}
-#sheet{position:fixed;inset:0;z-index:5;background:#0d111766;display:flex;align-items:flex-end;justify-content:center}
-#sheet>div{background:#fff;width:100%;max-width:640px;border-radius:22px 22px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom))}
-#sheet button{width:100%;margin-top:10px;text-align:left}
-#title{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 0;font-size:1.4rem;font-weight:700}
-#mic{width:100%;padding:16px;font-size:1.1rem;margin-top:10px}#mic.on{background:var(--stop)}
-#star{width:100%;margin-top:8px;color:#8a5a00;font-weight:600}
-.row{display:flex;gap:8px;margin:8px 0}.row>button{flex:1;padding:8px 6px;font-size:.92rem}
-#live{background:var(--soft);border-radius:12px;padding:10px 14px;min-height:64px;max-height:200px;overflow:auto;white-space:pre-wrap}
-#tail{color:var(--mute)}textarea{min-height:260px;resize:vertical}
-h2{font-size:.95rem;margin:16px 0 4px}
+:root{--bg:#f6f7f4;--card:#fff;--ink:#17231d;--mute:#5d6b63;--line:#d9ded8;--go:#16683f;--stop:#b3261e;--star:#8a5a00}
+@media(prefers-color-scheme:dark){:root{--bg:#111613;--card:#1a211d;--ink:#e8eee9;--mute:#9dada3;--line:#303a34;--go:#2f8f5c;--stop:#d1453b;--star:#e0a83a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:14px 14px 40px}
+h1{font-size:1.3rem;margin:4px 0}p{margin:6px 0}.m{color:var(--mute);font-size:.88rem}
+button,select,input,textarea{font:inherit;color:inherit;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+button{padding:10px 12px;cursor:pointer}button:disabled{opacity:.45}
+input,select,textarea{width:100%;padding:10px;margin:4px 0}
+#mic{width:100%;padding:18px;font-size:1.15rem;font-weight:700;background:var(--go);color:#fff;border:0}
+#mic.on{background:var(--stop)}
+#star{width:100%;margin-top:8px;color:var(--star);font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.row>*{flex:1}
+#live{background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:10px;min-height:90px;max-height:240px;overflow:auto;white-space:pre-wrap}
+#tail{color:var(--mute)}textarea{min-height:240px;resize:vertical}
+h2{font-size:1rem;margin:16px 0 2px}
 #load{position:fixed;inset:0;z-index:9;background:var(--bg);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px}
-#load progress{width:min(320px,100%);height:14px;accent-color:var(--blue)}
+#load[hidden]{display:none}#load progress{width:min(320px,100%);height:14px;accent-color:var(--go)}
 </style>
 </head>
 <body>
@@ -52,37 +34,26 @@ h2{font-size:.95rem;margin:16px 0 4px}
 <button id="retry" hidden onclick="location.reload()">Dobara koshish karein</button>
 </div>
 <main>
-<section id="home">
-<div class="top"><button id="gear" class="ico right" aria-label="Settings">⚙️</button></div>
-<h1>My notes</h1>
-<div class="bar"><input id="search" type="search" placeholder="🔍 Search..."><button id="sort" class="ico" aria-label="Naye ya purane pehle">⇅</button></div>
-<div class="chips" id="chips"></div>
-<div id="list"></div>
-<p class="m">Notes aur awaaz aapke phone par hi rehte hain.</p>
-<p class="m">Speech model: TinyASR (Apache-2.0), <a href="https://github.com/dkaraush/tinyasr">dkaraush/tinyasr</a>. Developed By Mukesh</p>
-<button id="addNote" class="primary" disabled>＋ Add Note</button>
-</section>
-<section id="view" hidden>
-<div class="top"><button id="back" class="ico" aria-label="Wapas">←</button></div>
+<h1>Training Notes</h1>
+<p class="m">Awaaz isi phone/laptop par likhi jaati hai, kahin bheji nahi jaati.</p>
 <input id="title" placeholder="Vishay / trainer ka naam">
-<select id="tag" aria-label="Tag"></select>
-<button id="mic" class="primary" disabled>Model load ho raha hai…</button>
+<select id="lang">
+<option value="hi">Hindi (English shabd English mein)</option>
+<option value="hi-Deva">Poora Devanagari</option>
+</select>
+<button id="mic" disabled>Model load ho raha hai…</button>
 <button id="star" disabled>⭐ Ye baat zaroori hai</button>
 <p id="status" class="m" role="status">Pehli baar lagbhag 35 MB download hoga.</p>
-<div id="livebox" hidden><h2>Abhi suna ja raha hai</h2><div id="live"><span id="done"></span> <span id="tail"></span></div></div>
-<h2>Notes (yahan sudhaar sakte hain)</h2>
+<h2>Abhi suna ja raha hai</h2>
+<div id="live"><span id="done"></span> <span id="tail"></span></div>
+<h2>Mere notes (yahan sudhaar sakte hain)</h2>
 <textarea id="notes" placeholder="Recording ke notes yahan jama honge"></textarea>
 <div class="row"><button id="copy">Copy</button><button id="txt">Notes save</button><button id="wav" disabled>Audio save</button></div>
-<div class="row"><button id="pdf">PDF save</button><button id="clear">Notes clear</button><button id="pick" disabled>Audio file</button></div>
-<p class="m">Recording ke dauraan screen chalu aur yahi page saamne rakhein. Phone trainer ke jitna paas ho, utna achha. Audio page band karne se pehle save karein.</p>
-</section>
-<div id="sheet" hidden><div>
-<div id="sAdd"><b>Naya note</b><button id="newRec">🎙️ Record karke likhein</button><button id="newFile">📁 Audio file se likhwayein</button></div>
-<div id="sMore"><b id="sName"></b><button id="ren">✏️ Naam badlein</button><button id="del">🗑️ Delete</button></div>
-<div id="sSet"><b>Likhne ki bhasha</b><select id="lang"><option value="hi">Hindi (English shabd English mein)</option><option value="hi-Deva">Poora Devanagari</option></select></div>
-<button id="close">Band karein</button>
-</div></div>
+<div class="row"><button id="pdf">PDF save</button><button id="clear">Notes clear</button></div>
+<div class="row"><button id="pick" disabled>Audio file se likhwao</button></div>
 <input type="file" id="file" accept="audio/*,video/*,.mp3,.m4a,.aac,.wav,.ogg,.opus,.amr,audio/mpeg" hidden>
+<p class="m">Recording ke dauraan screen chalu aur yahi page saamne rakhein. Phone trainer ke jitna paas ho, utna achha.</p>
+<p class="m">Speech model: TinyASR (Apache-2.0), <a href="https://github.com/dkaraush/tinyasr">dkaraush/tinyasr</a>. Developed By Mukesh</p>
 </main>
 <script>
 const $=id=>document.getElementById(id), say=s=>{$("status").textContent=s;if(!$("load").hidden)$("lmsg").textContent=s};
@@ -92,24 +63,13 @@ let pending,worker,rec=null,seg=[],open=[],tail=[],audio=[],segStart=0,rolling=f
 
 const join=ws=>ws.reduce((s,w)=>s+(s&&!w.join&&!/^\n/.test(w.text)&&!s.endsWith("\n")?" ":"")+w.text,"");
 const notes=$("notes"), title=$("title");
-const readJson=(k,d)=>{try{return JSON.parse(store.get(k))||d}catch{return d}};
-let list=readJson("tn.list",null), tags=readJson("tn.tags",[]), cur=null, filter="", newest=true, menuId=null;
-const audioBy=new Map(), uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const persist=()=>store.set("tn.list",JSON.stringify(list));
-const makeNote=(type,name,text="")=>({id:uid(),type,title:name||"",tag:"",created:Date.now(),dur:0,text});
-if(!list){ // notes saved by the earlier one-page version
-  const t=store.get("tn.notes"), n=store.get("tn.title");
-  list=(t||n)?[makeNote("mic",n,t)]:[]; persist();
-}
-{const p=store.get("tn.pending"); if(p){let n=list.find(n=>n.id===store.get("tn.pendingId"))||list[0]; if(!n)list.push(n=makeNote("mic",""));
-  n.text+=(n.text?"\n\n":"")+p; persist(); store.set("tn.pending","")}}
-const keep=()=>{if(!cur)return; cur.text=notes.value; cur.title=title.value; persist()};
-notes.oninput=keep; title.oninput=keep;
-function add(t){if(!t.trim())return; notes.value+=(notes.value?"\n\n":"")+t.trim(); keep(); notes.scrollTop=notes.scrollHeight}
+notes.value=store.get("tn.notes"); title.value=store.get("tn.title");
+{const p=store.get("tn.pending"); if(p){notes.value+=(notes.value?"\n\n":"")+p; store.set("tn.pending",""); store.set("tn.notes",notes.value)}}
+notes.oninput=()=>store.set("tn.notes",notes.value); title.oninput=()=>store.set("tn.title",title.value);
+function add(t){if(!t.trim())return; notes.value+=(notes.value?"\n\n":"")+t.trim(); store.set("tn.notes",notes.value); notes.scrollTop=notes.scrollHeight}
 function show(){
   $("done").textContent=join(seg.concat(open)); $("tail").textContent=join(tail);
-  store.set("tn.pending",join(seg.concat(open))); store.set("tn.pendingId",cur?cur.id:"");
-  $("livebox").hidden=!rec&&!fileJob&&!seg.length&&!tail.length;
+  store.set("tn.pending",join(seg.concat(open)));
   $("live").scrollTop=$("live").scrollHeight;
 }
 function flush(){add(join(seg.concat(open,tail))); seg=[];open=[];tail=[]; show()}
@@ -141,7 +101,7 @@ async function boot(){
   pending=model; say("Download ho gaya. Engine chalu ho raha hai…");
   worker.postMessage({type:"init",wasm,vad,para,threads:1},[wasm,vad,para]);
 }
-function idle(){$("mic").disabled=false;$("mic").textContent="● Recording shuru karein";$("mic").classList.remove("on");$("pick").disabled=false;$("lang").disabled=false;$("star").disabled=true;$("wav").disabled=!audio.length;$("clear").disabled=false;$("back").hidden=false;$("livebox").hidden=true;$("addNote").disabled=false}
+function idle(){$("mic").disabled=false;$("mic").textContent="● Recording shuru karein";$("mic").classList.remove("on");$("pick").disabled=false;$("lang").disabled=false;$("star").disabled=true;$("wav").disabled=!audio.length;$("clear").disabled=false}
 function onWorker({data:m}){
   if(m.type==="ready"){worker.postMessage({type:"model",file:"hi",buf:pending},[pending]);pending=null}
   else if(m.type==="loaded"){$("load").hidden=true;idle();say("Taiyaar hai.")}
@@ -166,19 +126,19 @@ const clock=()=>"🕐 "+new Date().toLocaleTimeString("en-IN",{hour:"numeric",mi
 function onChunk(x){
   if(!rec) return;
   const s=new Int16Array(x.length); for(let i=0;i<x.length;i++) s[i]=Math.max(-1,Math.min(1,x[i]))*32767;
-  audio.push(s); cur.dur+=s.length/16000;
+  audio.push(s);
   worker.postMessage({type:"audio",x},[x.buffer]);
   if(new Date().getHours()!==hour){hour=new Date().getHours();mark=clock();worker.postMessage({type:"stop"});newSegment()}
   // a long session is cut into parts at a pause (after 5 minutes, at the latest after 7)
   const age=(Date.now()-segStart)/1000;
   if(age>420||(age>300&&!tail.length&&!open.length)){worker.postMessage({type:"stop"});newSegment()}
-  if(audio.length%100===0)persist();
-  const t=Math.floor(cur.dur);
+  const t=Math.floor(audio.length*audio[0].length/16000);
   say("Sun raha hoon… "+Math.floor(t/60)+":"+String(t%60).padStart(2,"0"));
 }
 async function wake(){try{lock=await navigator.wakeLock?.request("screen")}catch{}}
 document.addEventListener("visibilitychange",()=>{if(rec&&!document.hidden){wake();rec.ctx.resume()}});
 async function start(){
+  if(audio.length&&!rec&&!confirm2("mic","Pichhli audio save kar li? Dobara dabayein"))return;
   $("mic").disabled=true;
   try{
     const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:true}});
@@ -186,10 +146,10 @@ async function start(){
     await ctx.audioWorklet.addModule("mic.js");
     const node=new AudioWorkletNode(ctx,"p"); ctx.createMediaStreamSource(stream).connect(node);
     await ctx.resume();
-    hour=new Date().getHours(); add(clock()); newSegment(); rec={stream,ctx}; node.port.onmessage=e=>onChunk(e.data);
+    audio=[]; hour=new Date().getHours(); add(clock()); newSegment(); rec={stream,ctx}; node.port.onmessage=e=>onChunk(e.data);
     wake();
     $("mic").disabled=false;$("mic").textContent="■ Stop taking notes";$("mic").classList.add("on");
-    $("star").disabled=false;$("pick").disabled=true;$("lang").disabled=true;$("wav").disabled=true;$("clear").disabled=true;$("back").hidden=true;$("livebox").hidden=false;
+    $("star").disabled=false;$("pick").disabled=true;$("lang").disabled=true;$("wav").disabled=true;$("clear").disabled=true;
     say("Sun raha hoon…");
   }catch(e){idle();say(e.name==="NotAllowedError"?"Mic nahi mila. Is page ko Safari ya Chrome mein kholein aur mic Allow karein.":"Mic error: "+e.message)}
 }
@@ -210,7 +170,7 @@ $("star").onclick=()=>{
   say("⭐ Mark ho gaya.");
 };
 $("clear").onclick=()=>{if(!confirm2("clear","Saare notes mit jayenge. Pakka ho to Notes clear dobara dabayein."))return;notes.value="";store.set("tn.notes","");say("Notes clear ho gaye.")};
-const full=()=>(title.value?title.value+"\n"+new Date(cur.created).toLocaleDateString("en-IN")+"\n\n":"")+notes.value;
+const full=()=>(title.value?title.value+"\n"+new Date().toLocaleDateString("en-IN")+"\n\n":"")+notes.value;
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText(full());say("Copy ho gaya.")}catch{notes.select();say("Text select hai, khud Copy karein.")}};
 async function save(name,data){
   const blob=data instanceof Blob?data:new Blob([data],{type:"text/plain;charset=utf-8"});
@@ -280,64 +240,16 @@ $("wav").onclick=()=>{
 $("pick").onclick=()=>$("file").click();
 $("file").onchange=async()=>{
   const f=$("file").files[0]; if(!f)return; $("file").value="";
-  if(!cur){const n=makeNote("file",f.name.replace(/\.[^.]+$/,"")); list.push(n); persist(); openNote(n)}
-  fileJob=true; $("status").scrollIntoView({block:"center"}); $("mic").disabled=true;$("pick").disabled=true;$("clear").disabled=true; $("back").hidden=true; $("livebox").hidden=false; say("File khol raha hoon…");
+  fileJob=true; $("status").scrollIntoView({block:"center"}); $("mic").disabled=true;$("pick").disabled=true;$("clear").disabled=true; say("File khol raha hoon…");
   try{
     const ac=new OfflineAudioContext(1,1,44100), buf=await f.arrayBuffer();
     const d=await new Promise((ok,no)=>ac.decodeAudioData(buf,ok,e=>no(e||new Error("is format ko browser nahi padh pa raha"))));
     const off=new OfflineAudioContext(1,Math.ceil(d.duration*16000),16000), src=off.createBufferSource();
     src.buffer=d; src.connect(off.destination); src.start();
-    cur.dur+=d.duration; persist();
     const x=(await off.startRendering()).getChannelData(0).slice();
     worker.postMessage({type:"file",file:"hi",x,lang:$("lang").value},[x.buffer]);
   }catch(e){fileJob=false;idle();say("Ye file nahi khuli: "+e.message)}
 };
-// ---- screens ----
-const hms=s=>[s/3600,s/60%60,s%60].map(v=>String(Math.floor(v)).padStart(2,"0")).join(":");
-const el=(tag,cls,text)=>{const e=document.createElement(tag); if(cls)e.className=cls; if(text!==undefined)e.textContent=text; return e};
-const nameOf=n=>n.title||n.text.replace(/^🕐.*$/gm,"").trim().slice(0,40)||"Naya note";
-function chip(text,cls,fn){const b=el("button","chip "+cls,text); b.onclick=fn; $("chips").append(b)}
-function render(){
-  $("chips").textContent="";
-  chip("＋ Create tag","add",()=>{const t=(prompt("Tag ka naam")||"").trim(); if(t&&!tags.includes(t)){tags.push(t);store.set("tn.tags",JSON.stringify(tags));render()}});
-  chip("All tags",filter?"":"sel",()=>{filter="";render()});
-  tags.forEach(t=>chip(t,filter===t?"sel":"",()=>{filter=t;render()}));
-  const q=$("search").value.trim().toLowerCase(), latest=Math.max(0,...list.map(n=>n.created));
-  const rows=list.filter(n=>(!filter||n.tag===filter)&&(!q||(n.title+" "+n.text).toLowerCase().includes(q))).sort((a,b)=>newest?b.created-a.created:a.created-b.created);
-  $("list").textContent="";
-  for(const n of rows){
-    const c=el("div","card"); c.tabIndex=0; c.onclick=()=>openNote(n); c.onkeydown=e=>{if(e.key==="Enter"&&e.target===c)openNote(n)};
-    if(n.created===latest&&Date.now()-latest<864e5)c.append(el("span","new","NEW"));
-    const info=el("div","info");
-    info.append(el("b","",nameOf(n)),el("span","",new Date(n.created).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})+" • "+hms(n.dur)+(n.tag?" • "+n.tag:"")));
-    const more=el("button","more","⋮"); more.setAttribute("aria-label","Aur vikalp");
-    more.onclick=e=>{e.stopPropagation();menuId=n.id;$("sName").textContent=nameOf(n);sheet("sMore")};
-    c.append(el("div","dot"+(n.type==="file"?" file":""),n.type==="file"?"📁":"🎙️"),info,more); $("list").append(c);
-  }
-  if(!rows.length)$("list").append(el("p","m",list.length?"Kuch nahi mila.":"Abhi koi note nahi. Neeche Add Note dabayein."));
-}
-function openNote(n){
-  cur=n; audio=audioBy.get(n.id)||[]; audioBy.set(n.id,audio); part=0;
-  title.value=n.title; notes.value=n.text; $("done").textContent=$("tail").textContent="";
-  $("tag").textContent=""; for(const t of ["",...tags]){const o=el("option","",t||"Koi tag nahi"); o.value=t; $("tag").append(o)} $("tag").value=n.tag;
-  $("wav").disabled=!audio.length; say(""); $("home").hidden=true; $("view").hidden=false; scrollTo(0,0);
-}
-function goHome(){
-  if(cur&&!cur.text.trim()&&!cur.title&&!cur.dur){list=list.filter(n=>n!==cur);persist()} // nothing in it
-  else keep();
-  cur=null; $("view").hidden=true; $("home").hidden=false; render();
-}
-const sheet=id=>{for(const s of ["sAdd","sMore","sSet"])$(s).hidden=s!==id; $("sheet").hidden=!id};
-$("back").onclick=goHome; $("search").oninput=render; $("sort").onclick=()=>{newest=!newest;render()};
-$("tag").onchange=()=>{cur.tag=$("tag").value;persist()};
-$("addNote").onclick=()=>sheet("sAdd"); $("gear").onclick=()=>sheet("sSet"); $("close").onclick=()=>sheet("");
-$("sheet").onclick=e=>{if(e.target===$("sheet"))sheet("")};
-$("newRec").onclick=()=>{sheet("");const n=makeNote("mic","");list.push(n);persist();openNote(n);start()};
-$("newFile").onclick=()=>{sheet("");$("file").click()};
-$("ren").onclick=()=>{const n=list.find(n=>n.id===menuId), t=prompt("Note ka naam",nameOf(n)); if(t!==null){n.title=t.trim();persist()} sheet("");render()};
-$("del").onclick=()=>{if(confirm("Ye note delete karein? Wapas nahi aayega.")){list=list.filter(n=>n.id!==menuId);audioBy.delete(menuId);persist()} sheet("");render()};
-$("lang").value=store.get("tn.lang")||"hi"; $("lang").onchange=()=>store.set("tn.lang",$("lang").value);
-render();
 boot().catch(async e=>{try{await caches.delete("training-notes-v1")}catch{} fail("Load nahi hua: "+e.message)});
 </script>
 </body>
